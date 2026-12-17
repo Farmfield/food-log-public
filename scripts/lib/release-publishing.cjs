@@ -75,7 +75,15 @@ function createGhAdapter(options = {}) {
   return {
     async getRelease(tag, repo) {
       const data = apiJson(`repos/${repo}/releases/tags/${encodeURIComponent(tag)}`, true);
-      return data ? normalizeRelease(data) : null;
+      if (data) return normalizeRelease(data);
+      // The by-tag endpoint only guarantees published releases. Authenticated
+      // release listings also include drafts, including immediately after creation.
+      for (let page = 1; ; page++) {
+        const releases = apiJson(`repos/${repo}/releases?per_page=100&page=${page}`);
+        const draft = releases.find(item => item.draft && item.tag_name === tag);
+        if (draft) return normalizeRelease(draft);
+        if (releases.length < 100) return null;
+      }
     },
     async getTaggedAppConfig(repo, tag) {
       const payload = apiJson(`repos/${repo}/contents/app.json?ref=${encodeURIComponent(tag)}`);

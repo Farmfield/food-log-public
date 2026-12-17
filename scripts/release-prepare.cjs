@@ -13,10 +13,12 @@ const root = path.resolve(__dirname, '..');
 async function main() {
   const config = JSON.parse(fs.readFileSync(path.join(root, 'app.json'), 'utf8'));
   const version = config.app.version.name;
-  const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm';
-  const build = spawnSync(npm, ['run', 'build'], { cwd: root, stdio: 'inherit' });
-  if (build.error) throw build.error;
-  if (build.status !== 0) process.exit(build.status || 1);
+  // Windows cannot spawn npm.cmd directly. Invoke the same two build stages via Node.
+  for (const script of ['prepare-targets.cjs', 'build-release.cjs']) {
+    const build = spawnSync(process.execPath, [path.join(__dirname, script)], { cwd: root, stdio: 'inherit' });
+    if (build.error) throw build.error;
+    if (build.status !== 0) process.exit(build.status || 1);
+  }
   const record = readBuildRecord(root, version);
   console.log(`Using exact build archive: ${record.archive} (SHA-256 ${record.sha256})`);
   const built = await buildDistribution({ root, input: record.archive });

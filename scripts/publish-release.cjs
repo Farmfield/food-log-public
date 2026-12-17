@@ -4,8 +4,9 @@
 const path = require('node:path');
 const { publishRelease } = require('./lib/release-publishing.cjs');
 
-function parseArgs(argv) {
-  const options = {};
+function parseArgs(argv, env = process.env) {
+  // npm may consume --dry-run before the script sees its arguments.
+  const options = { dryRun: /^(true|1)$/i.test(env.npm_config_dry_run || '') };
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
     if (arg === '--help' || arg === '-h') options.help = true;
@@ -38,7 +39,10 @@ async function main() {
   }
   const root = options.root ? path.resolve(options.root) : path.resolve(__dirname, '..');
   const result = await publishRelease({ ...options, root });
-  if (result.dryRun) return;
+  if (result.dryRun) {
+    console.log('Dry run complete. No release changes made.');
+    return;
+  }
   console.log(`Published ${result.uploaded.length + result.replaced.length} updated asset(s); ${result.unchanged.length} already current; release ${result.tag} is ${result.release.isDraft ? 'draft' : 'published'}.`);
   if (result.publishedNow) console.log(`Draft release ${result.tag} was published after inventory validation.`);
   if (Array.isArray(result.remoteResults)) {
@@ -47,7 +51,8 @@ async function main() {
   if (result.release && result.release.url) console.log(result.release.url);
 }
 
-main().catch(error => {
+module.exports = { parseArgs };
+if (require.main === module) main().catch(error => {
   console.error(error.stack || error.message);
   process.exitCode = 1;
 });

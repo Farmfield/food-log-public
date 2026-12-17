@@ -1540,3 +1540,38 @@ test('release tag validation uses app.json before workflow outputs are created',
   assert.notEqual(bad.status, 0);
   assert.match(bad.stderr, /does not match app\.json version/);
 });
+test('authenticated draft lookup survives a by-tag 404 and paginates', async () => {
+  const adapter = releasePublishing.createGhAdapter({ exec: ([cmd, route]) => {
+    assert.equal(cmd, 'api');
+    if (route.includes('/releases/tags/')) throw new Error('HTTP 404');
+    if (route.endsWith('&page=1')) return JSON.stringify(Array(100).fill({ draft: false }));
+    assert.ok(route.endsWith('&page=2'));
+    return JSON.stringify([{ draft: true, tag_name: 'v1.2.3', assets: [{name:'watch.zab'}] }]);
+  }});
+  const result = await adapter.getRelease('v1.2.3', 'Farmfield/food-log-public');
+  assert.equal(result.isDraft, true);
+  assert.equal(result.assets[0].name, 'watch.zab');
+  assert.equal(await adapter.getRelease('v1.2.4', 'Farmfield/food-log-public'), null);
+});
+
+test('generated markers do not authorize deleting unrelated files added later', async t => {
+  const { root, archivePath } = await makeProject(t);
+  const qrDocDir = path.join(root, 'docs', 'install-qr');
+  const opts = { ...buildOptions(root, archivePath), qrDocDir, updateReadme: false };
+  const {outDir} = await distribution.buildDistribution(opts);
+  for (const dir of [outDir, qrDocDir]) {
+    const file = path.join(dir, 'keep.txt');
+    fs.writeFileSync(file, 'user data');
+    await assert.rejects(() => distribution.buildDistribution(opts), /unrelated entry/);
+    assert.equal(fs.readFileSync(file, 'utf8'), 'user data');
+    fs.unlinkSync(file);
+  }
+  await distribution.buildDistribution(opts);
+});
+
+test('publisher honors dry runs passed through npm configuration or argv', () => {
+  const { parseArgs } = require('../scripts/publish-release.cjs');
+  assert.equal(parseArgs(['--create'], {npm_config_dry_run:'true'}).dryRun, true);
+  assert.equal(parseArgs(['--dry-run'], {}).dryRun, true);
+  assert.equal(parseArgs([], {}).dryRun, false);
+});

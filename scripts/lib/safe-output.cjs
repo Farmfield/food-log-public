@@ -79,7 +79,8 @@ async function validateOwnershipMarker(dir, expected = {}) {
 }
 
 function writeOwnershipMarker(dir, { kind, appId, version }) {
-  fs.writeFileSync(path.join(dir, OWNERSHIP_MARKER), JSON.stringify({ schemaVersion: 1, kind, appId, version }, null, 2) + '\n');
+  const files = fs.readdirSync(dir).filter(name => name !== OWNERSHIP_MARKER).sort();
+  fs.writeFileSync(path.join(dir, OWNERSHIP_MARKER), JSON.stringify({ schemaVersion: 1, kind, appId, version, files }, null, 2) + '\n');
 }
 
 async function inspectOutputDirectory(options) {
@@ -129,7 +130,26 @@ async function inspectOutputDirectory(options) {
   const entries = fs.readdirSync(canonical);
   if (entries.length === 0) return { path: canonical, root: rootCanonical, state: 'empty' };
   const marker = await validateOwnershipMarker(canonical, { kind, appId });
-  if (marker) return { path: canonical, root: rootCanonical, state: 'owned', marker };
+  if (marker) {
+    // Older markers had no inventory. Derive it from the previous checksum file
+    // or the configured QR names, never from arbitrary files in the directory.
+    let names = marker.files;
+    if (names === undefined && kind === 'distribution') {
+      const sums = path.join(canonical, 'SHA256SUMS.txt');
+      if (!lstatSafe(sums)?.isFile()) throw new Error('Missing generated checksum inventory');
+      names = ['SHA256SUMS.txt', ...fs.readFileSync(sums, 'utf8').trim().split(/\r?\n/)
+        .map(line => line.match(/^[a-f0-9]{64}  (.+)$/)?.[1])];
+    }
+    if (names === undefined && kind === 'qr-images') names = [...expectedQrEntries.keys()];
+    if (!Array.isArray(names)) throw new Error('Invalid generated file inventory');
+    const allowed = new Set([...names, OWNERSHIP_MARKER]);
+    for (const entry of fs.readdirSync(canonical, { withFileTypes: true })) {
+      if (!entry.isFile() || !allowed.has(entry.name)) {
+        throw new Error(`Refusing to replace generated directory containing unrelated entry: ${entry.name}`);
+      }
+    }
+    return { path: canonical, root: rootCanonical, state: 'owned', marker };
+  }
 
   if (kind === 'distribution') {
     if (!verifyExistingDistribution) {

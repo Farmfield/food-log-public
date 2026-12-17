@@ -663,7 +663,6 @@ async function buildDistribution(options = {}) {
       packages
     };
     fs.writeFileSync(path.join(staging, 'distribution.json'), `${JSON.stringify(distribution, null, 2)}\n`);
-    writeOwnershipMarker(staging, { kind: 'distribution', appId: app.appId, version });
 
     const checksumLines = [];
     for (const name of listDistributionFiles(staging).filter(name => name !== 'SHA256SUMS.txt').sort()) {
@@ -672,6 +671,7 @@ async function buildDistribution(options = {}) {
     fs.writeFileSync(path.join(staging, 'SHA256SUMS.txt'), `${checksumLines.join('\n')}\n`);
 
     // Complete verification of the staged distribution before touching any previous output.
+    writeOwnershipMarker(staging, { kind: 'distribution', appId: app.appId, version });
     await verifyDistribution({ root, dir: staging, skipReadmeCheck: true });
 
     if (qrStaging) {
