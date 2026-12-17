@@ -9,7 +9,7 @@
     "preview": "node scripts/zeus.cjs preview --js2bin=false",
     "test": "node --test tests/*.test.js",
     "verify": "node scripts/verify-package.cjs",
-    "verify:source": "node scripts/verify-package.cjs --source",
+    "verify:source": "node scripts/prepare-targets.cjs && node scripts/verify-package.cjs --source",
     "distribution": "node scripts/build-distribution.cjs",
     "verify:distribution": "node scripts/verify-distribution.cjs",
     "verify:distribution:remote": "node scripts/verify-distribution.cjs --remote",
