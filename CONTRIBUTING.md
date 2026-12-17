@@ -1,6 +1,6 @@
 # Contribution policy
 
-Food Log Public is maintained by Farmfield. The source and watch app are
+Food Log is maintained by Farmfield. The source and watch app are
 published for people to use, study, build, and fork under the MIT license.
 
 This repository does not accept external contributions, pull requests,

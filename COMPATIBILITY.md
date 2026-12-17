@@ -1,6 +1,6 @@
 # Watch compatibility
 
-Version **0.8.16**, code **40**. One source repository and one multi-device `.zab` release.
+Version **0.8.17**, code **41**. One source repository and one multi-device `.zab` release.
 
 All rows below are configured build targets. Automated layout checks cover all five resolutions; release verification checks every device ID and device bundle. This does **not** mean every model has been tested on physical hardware. Newly added models require on-watch validation of pairing, saving, scrolling, buttons, and cards.
 

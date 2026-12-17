@@ -5,6 +5,8 @@ const models=new Map(matrix.models.flatMap(m=>m.sources.map(id=>[id,m])));
 async function verifyDevice(device,platforms){
  const c=JSON.parse(await device.file('app.json').async('string'));
  assert.equal(c.app.appId,20016);assert.deepEqual(c.app.version,config.app.version);
+ assert.equal(c.app.appName,'Food Log','Incorrect installed app name');
+ for(const locale of Object.values(c.i18n||{}))assert.equal(locale.appName,'Food Log','Incorrect localized app name');
 
  const selected=platforms.map(p=>models.get(p.deviceSource));
  assert.ok(selected.every(Boolean),'Unknown packaged source');
@@ -28,6 +30,8 @@ async function verifyDevice(device,platforms){
 }
 async function main(){
  assert.equal(config.app.version.name,pkg.version);assert.equal(config.app.appId,20016);
+ assert.equal(config.app.appName,'Food Log');
+ for(const locale of Object.values(config.i18n))assert.equal(locale.appName,'Food Log');
  const configured=Object.values(config.targets).flatMap(t=>t.platforms.map(p=>p.deviceSource));
  assert.equal(new Set(configured).size,configured.length,'Duplicate source');
  assert.deepEqual([...configured].sort((a,b)=>a-b),[...expected].sort((a,b)=>a-b));

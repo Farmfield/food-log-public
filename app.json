@@ -2,11 +2,11 @@
   "configVersion": "v3",
   "app": {
     "appId": 20016,
-    "appName": "Food Log Public",
+    "appName": "Food Log",
     "appType": "app",
     "version": {
-      "name": "0.8.16",
-      "code": 40
+      "name": "0.8.17",
+      "code": 41
     },
     "icon": "icon.png",
     "vender": "Farmfield",
@@ -570,7 +570,7 @@
   },
   "i18n": {
     "en-US": {
-      "appName": "Food Log Public",
+      "appName": "Food Log",
       "app-widget": {
         "widgets": [
           {

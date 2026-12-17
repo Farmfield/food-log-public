@@ -1,4 +1,4 @@
-# Food Log Public — Amazfit watch app
+# Food Log — Amazfit watch app
 
 Open-source watch app maintained by Farmfield. You can clone, build, modify,
 and fork it under the [MIT license](LICENSE). External contributions are not
@@ -10,7 +10,7 @@ Meal, sweet and drink pickers with a combined calorie total. Saved meals are
 sent over the phone-local Health Bridge relay and written to Health Connect.
 Tap the calorie panel to view today’s totals and meal cards directly in Food Log. Health Overview is optional.
 
-- Version: **0.8.16** (version code 40)
+- Version: **0.8.17** (version code 41)
 - Targets: **22 model families**, 72 device IDs, five round-screen resolutions
 - Companion: **Health Bridge Public** Android app (required for phone-side saving;
   distributed separately)
@@ -89,8 +89,8 @@ are declared in the manifest.
 ## Pairing with Health Bridge Public
 
 1. Open Health Bridge Public on Android and allow nutrition read/write access. In Settings → Watch pairing, copy the pairing token.
-2. Open Food Log Public settings in Zepp on the phone and paste the token. If you regenerate it, paste the new value here.
-3. Open Food Log Public on the watch and tap Sync foods. The widget shows the latest same-day summary cached by the app.
+2. Open Food Log settings in Zepp on the phone and paste the token. If you regenerate it, paste the new value here.
+3. Open Food Log on the watch and tap Sync foods. The widget shows the latest same-day summary cached by the app.
 
 The relay uses phone loopback port 52841. Only one Health Bridge edition can listen on that port at a time. ID 20016 is for local previews. Use the assigned Zepp Console ID before publishing.
 

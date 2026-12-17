@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.17 (code 41) — 2026-12-17
+
+- Corrected the installed app name and localized Zepp label to **Food Log**.
+  The repository retains its `food-log-public` name.
+- Package verification now checks the installed name in every device bundle.
+
 ## 0.8.16 (code 40) — 2026-12-17
 
 - One multi-device release for 22 round-watch model families and 72 device IDs.
