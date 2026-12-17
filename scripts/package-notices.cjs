@@ -13,6 +13,8 @@ async function main(){
   ['assets/balance-2/fonts/LICENSE-Roboto.txt','licenses/LICENSE-Roboto.txt'],
   ['licenses/Apache-2.0.txt','licenses/Apache-2.0.txt'],['licenses/NOTICE-ZML.txt','licenses/NOTICE-ZML.txt']
  ])zip.file(to,fs.readFileSync(path.join(root,from)));
+ // Remove Zeus build intermediates before the release archive is verified/published.
+ zip.remove('.ip-package');
  // Device payloads and their manifest hashes remain unchanged.
  fs.writeFileSync(file,await zip.generateAsync({type:'nodebuffer',compression:'DEFLATE',compressionOptions:{level:6}}));
  console.log('Included project and third-party license notices in '+name);

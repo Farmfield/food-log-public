@@ -9,11 +9,19 @@
     "preview": "node scripts/zeus.cjs preview --js2bin=false",
     "test": "node --test tests/*.test.js",
     "verify": "node scripts/verify-package.cjs",
+    "verify:source": "node scripts/verify-package.cjs --source",
+    "distribution": "node scripts/build-distribution.cjs",
+    "verify:distribution": "node scripts/verify-distribution.cjs",
+    "verify:distribution:remote": "node scripts/verify-distribution.cjs --remote",
+    "publish:distribution": "node scripts/publish-release.cjs",
+    "release:prepare": "npm test && npm run build && npm run distribution && npm run verify:distribution",
     "prebuild": "node scripts/prepare-targets.cjs",
     "prepreview": "node scripts/prepare-targets.cjs"
   },
   "devDependencies": {
     "@zeppos/zeus-cli": "^1.10.2",
+    "jsqr": "^1.4.0",
+    "jszip": "^3.10.2",
     "qrcode-terminal": "^0.12.0",
     "sharp": "^0.35.5"
   },

@@ -35,13 +35,20 @@ Only round screens and firmware supporting API level 3.0 or above are targeted. 
 
 ## Installation and companion
 
-This is a developer release, not an App Store listing. Build from source and generate a fresh Zeus preview QR following the [README](README.md#build). A GitHub `.zab` asset is the build archive, not a permanent preview QR. The developer app ID is 20016.
+This is a developer release, not an App Store listing. The developer app ID is 20016.
 
-Health Bridge Public on Android is required for nutrition sync and saving to Health Connect. Pair with your own token in the Zepp settings page. iPhone nutrition saving is not supported by this Android companion workflow.
+- **Confirmed on hardware:** local Wi-Fi Zeus preview (`npm run preview -- --local --host <PC-LAN-IPv4>`), tested on Amazfit Balance 2.
+- **Experimental (not yet confirmed in Zepp):** per-model GitHub-hosted `zpkd1://` QR images in the [README](README.md#install-on-your-watch) and individual device ZIPs in the release. GitHub downloads and SHA-256 checksums are verified; Zepp Developer Mode scanner acceptance of GitHub redirects still requires hardware testing.
+- **Build archive:** the full multi-device `.zab` is not a single-watch installation package.
+- **Balance 2 firmware:** both classic and newer firmware device sources are included (9568512, 9568513, 9568515, 9572608, 9572609, 9572611). Never assume only 9568513.
+- `distribution.json` and `SHA256SUMS.txt` in the release describe every device package, model list, device source list, size, checksum and versioned URL.
+
+Health Bridge Public on Android is required for nutrition sync and saving to Health Connect. Pair with your own token in the Zepp settings page. iPhone nutrition saving is not supported by this Android companion workflow. No personal pairing token is included in any package.
 
 ## Verification
 
 - Automated UI checks at 480, 466, 454, 416, and 360 pixels, including nested picker layouts and history-view updates.
 - Summary quick-card bounds, repeated taps, cache refresh, and stale-day handling at all resolutions.
 - Package CRCs, app/version IDs, all 72 device sources, required assets, scaled ring dimensions, and per-device widget registration.
+- Distribution tests cover package extraction, missing/duplicate/unknown device mappings, all six Balance 2 sources, missing nested files, invalid nested archives and checksums, wrong IDs/versions/names/localized names, QR decoding, manifest generation, filename collisions, credential checks and redirected download integrity.
 - Hardware testing remains separate; no claim of testing all 22 watch families is made.

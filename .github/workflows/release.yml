@@ -1,0 +1,97 @@
+name: Release distribution
+
+# The Zeus build needs the maintainer's local developer login and device catalogue,
+# so it is prepared locally and uploaded as the full .zab asset on a draft release.
+# This workflow extracts the per-device packages, generates QR codes/manifest/checksums,
+# verifies everything and publishes the assets to that release.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing draft release tag (defaults to v<app.json version>)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run application and distribution tests
+        run: npm test
+
+      - name: Verify source configuration
+        run: npm run verify:source
+
+      - name: Resolve release tag
+        id: tag
+        env:
+          INPUT_TAG: ${{ github.event.inputs.tag }}
+        run: |
+          if [ -n "$INPUT_TAG" ]; then
+            TAG="$INPUT_TAG"
+          else
+            TAG="v$(node -p "require('./app.json').app.version.name")"
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+
+      - name: Download full multi-device .zab from the draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          mkdir -p release-input
+          ARCHIVE=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[] | select(.name | endswith(".zab")) | .name' | head -n1)
+          if [ -z "$ARCHIVE" ]; then
+            echo "No .zab asset found on release $TAG. Create a draft release for this tag and upload the completed full .zab first."
+            exit 1
+          fi
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern "$ARCHIVE" --dir release-input
+          echo "ARCHIVE=$ARCHIVE" >> "$GITHUB_ENV"
+
+      - name: Verify full release archive
+        run: node scripts/verify-package.cjs "release-input/$ARCHIVE"
+
+      - name: Build device packages, QR codes and distribution.json
+        run: node scripts/build-distribution.cjs --input "release-input/$ARCHIVE" --out release/distribution --tag "${{ steps.tag.outputs.tag }}" --repository "$GITHUB_REPOSITORY" --no-qr-docs --no-readme
+
+      - name: Verify generated distribution locally
+        run: node scripts/verify-distribution.cjs --dir release/distribution
+
+      - name: Check committed README QR images match generated packages
+        run: |
+          for file in release/distribution/*-qr.png; do
+            name=$(basename "$file")
+            if [ ! -f "docs/install-qr/$name" ] || ! cmp -s "$file" "docs/install-qr/$name"; then
+              echo "docs/install-qr/$name is missing or out of date. Run npm run distribution locally and commit the updated QR images."
+              exit 1
+            fi
+          done
+
+      - name: Publish assets to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          NOTES_ARGS=""
+          if [ -f "docs/release-notes/${TAG}.md" ]; then
+            NOTES_ARGS="--notes-file docs/release-notes/${TAG}.md"
+          fi
+          node scripts/publish-release.cjs --dir release/distribution --tag "$TAG" --repo "$GITHUB_REPOSITORY" $NOTES_ARGS
+
+      - name: Verify published GitHub downloads and SHA-256 checksums
+        run: node scripts/verify-distribution.cjs --dir release/distribution --remote

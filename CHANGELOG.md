@@ -5,6 +5,10 @@
 - Corrected the installed app name and localized Zepp label to **Food Log**.
   The repository retains its `food-log-public` name.
 - Package verification now checks the installed name in every device bundle.
+- Added the GitHub distribution pipeline: one installable ZIP and QR image per
+  device bundle, `distribution.json`, complete checksums, local and remote
+  verification, a reusable release workflow and distribution tests. GitHub-hosted
+  QR scanning through Zepp remains experimental and unconfirmed on hardware.
 
 ## 0.8.16 (code 40) — 2026-12-17
 
