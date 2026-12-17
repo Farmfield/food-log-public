@@ -36,8 +36,10 @@ async function main() {
   console.log('Local package bytes, nested CRCs, application identities, device mappings, credentials checks, QR decoding, manifest and SHA256SUMS are valid.');
   if (options.remote) {
     for (const remote of result.remoteResults) {
-      console.log(`Remote OK ${remote.id}: HTTP ${remote.status}, ${remote.redirects} redirect(s), ${remote.size} bytes, SHA-256 ${remote.sha256.slice(0, 16)}…, Content-Type ${remote.contentType || '(none)'}, Content-Length ${remote.contentLength || '(none)'}`);
+      const label = remote.name || remote.id;
+      console.log(`Remote OK ${label}: HTTP ${remote.status}, ${remote.redirects} redirect(s), ${remote.size} bytes, SHA-256 ${remote.sha256.slice(0, 16)}…, Content-Type ${remote.contentType || '(none)'}, Content-Length ${remote.contentLength || '(none)'}`);
     }
+    console.log(`Remote verification checked ${result.remoteResults.length} published distribution assets including manifest, checksums, QR images, full archive, documentation and license notices.`);
   }
 }
 

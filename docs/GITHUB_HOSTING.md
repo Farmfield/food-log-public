@@ -118,15 +118,24 @@ packages themselves, redirect targets and SHA-256 checksums are verified by
 
 ## Post-publish verification of v0.8.17
 
-After publishing the distribution assets, `npm run verify:distribution:remote`
-downloaded all 10 device-specific packages from their versioned
-`github.com/.../releases/download/v0.8.17/...` URLs. Every download returned
-HTTP 200 after 1 redirect, with `Content-Type: application/octet-stream`, a
-matching `Content-Length`, exact package size and matching SHA-256. The
-versioned `distribution.json`, `SHA256SUMS.txt` and QR image URLs were also
-checked as normal anonymous downloads. GitHub can take a short moment to make a
-newly uploaded asset available on its versioned URL; immediate automated checks
-should retry briefly if a just-uploaded asset briefly returns 404.
+`npm run verify:distribution:remote` performs public, unauthenticated
+verification of the release inventory and all 30 published distribution assets:
+`distribution.json`, `SHA256SUMS.txt`, all 10 device-specific packages, all 10
+QR PNG images (decoded and compared with their exact `zpkd1://` payloads), the
+full multi-device `.zab` archive, `COMPATIBILITY.md` and the license notices.
+Every download returned HTTP 200 after 1 redirect, with
+`Content-Type: application/octet-stream`, a matching `Content-Length` and
+matching SHA-256. The legacy `install-qr.png` asset on `v0.8.17` is explicitly
+allowed by the verifier's documented legacy-asset list without downloading or
+modifying it. GitHub can take a short moment to make a newly uploaded asset
+available on its versioned URL; remote verification uses bounded retries for
+temporary propagation failures such as a brief 404.
+
+The release workflow (`Release distribution`) creates/uploads into a draft,
+validates the authenticated asset inventory, publishes the draft only after
+validation, and performs this public verification afterward. Failed or
+incomplete draft releases remain drafts; already published releases are never
+silently unpublished or replaced with different package bytes.
 
 ## Status summary
 

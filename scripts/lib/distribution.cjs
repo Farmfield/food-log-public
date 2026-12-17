@@ -7,6 +7,22 @@ const crypto = require('node:crypto');
 const assert = require('node:assert/strict');
 const Zip = require('jszip');
 const { renderQrPng, decodeQrPng } = require('./qr.cjs');
+const { resolveDistributionInput } = require('./archive-input.cjs');
+const { validateManifestReferences } = require('./manifest-validation.cjs');
+const {
+  OWNERSHIP_MARKER,
+  inspectOutputDirectory,
+  writeOwnershipMarker,
+  validateOwnershipMarker,
+  commitDirectoryReplacements,
+  lstatSafe
+} = require('./safe-output.cjs');
+const {
+  verifyRemoteRelease,
+  verifyRemotePackage,
+  fetchWithRedirects,
+  fetchWithRetries
+} = require('./remote-verification.cjs');
 
 const SCHEMA_VERSION = 1;
 const DEFAULT_REPOSITORY = 'Farmfield/food-log-public';
@@ -234,6 +250,7 @@ function buildPackagePlan({ appConfig, packageJson, deviceSupport, manifest }) {
 }
 
 function validateArchiveEntries(outerZip, manifest) {
+  validateManifestReferences(outerZip, manifest);
   const allowedZpks = new Set(manifest.zpks.map(zpk => zpk.name));
   const files = Object.keys(outerZip.files).filter(name => !outerZip.files[name].dir);
   assert.ok(files.includes('manifest.json'), 'Full release archive is missing manifest.json');
@@ -428,22 +445,7 @@ async function validateNestedPackage(zpkBuffer, expectedPackage, context) {
 }
 
 function resolveInputArchive(root, version, supplied) {
-  if (supplied) {
-    const resolved = path.resolve(root, supplied);
-    assert.ok(fs.existsSync(resolved), `Distribution input archive not found: ${resolved}`);
-    return resolved;
-  }
-  const releaseArchive = path.join(root, 'release', `Food-Log-${version}-round-watches.zab`);
-  if (fs.existsSync(releaseArchive)) return releaseArchive;
-  const distDir = path.join(root, 'dist');
-  if (fs.existsSync(distDir)) {
-    const candidates = fs.readdirSync(distDir)
-      .filter(name => name.endsWith('.zab') && name.includes(`-${version}-`))
-      .map(name => path.join(distDir, name))
-      .sort((a, b) => fs.statSync(a).mtimeMs - fs.statSync(b).mtimeMs);
-    if (candidates.length > 0) return candidates[candidates.length - 1];
-  }
-  throw new Error(`No completed multi-device .zab archive found for version ${version}. Run npm run build or pass --input.`);
+  return resolveDistributionInput(root, version, supplied);
 }
 
 function releaseBaseUrls(repository, releaseTag) {
@@ -532,24 +534,28 @@ function listFilesRecursive(dir, base = dir) {
   return out;
 }
 
+function listDistributionFiles(dir) {
+  return listFilesRecursive(dir).filter(name => name !== OWNERSHIP_MARKER);
+}
+
 async function buildDistribution(options = {}) {
-  const root = path.resolve(options.root || path.join(__dirname, '..', '..'));
+  const root = fs.realpathSync.native(path.resolve(options.root || path.join(__dirname, '..', '..')));
   const project = loadProject(root);
   const validated = validateProject(project.appConfig, project.packageJson, project.deviceSupport);
   const app = project.appConfig.app;
   const version = app.version.name;
   const inputPath = resolveInputArchive(root, version, options.input);
-  const outDir = path.resolve(root, options.outDir || DEFAULT_OUT_DIR);
-  const qrDocDir = options.qrDocDir === null || options.qrDocDir === false
-    ? null
-    : path.resolve(root, options.qrDocDir || DEFAULT_QR_DOC_DIR);
   const repository = options.repository || DEFAULT_REPOSITORY;
   const releaseTag = options.tag || `v${version}`;
+  assert.equal(releaseTag, `v${version}`, `Distribution release tag ${releaseTag} must match application version v${version}`);
   const generatedAt = options.generatedAt || new Date().toISOString();
   assert.ok(!Number.isNaN(Date.parse(generatedAt)), 'Invalid generation timestamp');
   const base = releaseBaseUrls(repository, releaseTag);
+  const logger = typeof options.logger === 'function' ? options.logger : () => {};
 
   const outerBuffer = fs.readFileSync(inputPath);
+  const inputSha256 = sha256(outerBuffer);
+  logger(`Using distribution input: ${inputPath} (SHA-256 ${inputSha256})`);
   const outerZip = await loadZipChecked(outerBuffer, path.basename(inputPath));
   assert.ok(outerZip.file('manifest.json'), 'Distribution input must be a multi-device .zab archive containing manifest.json');
   let manifest;
@@ -558,6 +564,8 @@ async function buildDistribution(options = {}) {
   } catch (error) {
     throw new Error(`Invalid manifest.json in distribution archive: ${error.message}`);
   }
+  const archiveFilename = path.basename(inputPath);
+  assert.ok(/\.zab$/i.test(archiveFilename), 'Distribution archive must use the .zab extension');
   validateArchiveEntries(outerZip, manifest);
   const plan = buildPackagePlan({
     appConfig: project.appConfig,
@@ -566,16 +574,43 @@ async function buildDistribution(options = {}) {
     manifest
   });
   const context = { appConfig: project.appConfig, validated };
+  const expectedQrEntries = new Map(plan.packages.map(pkg => [pkg.qrFilename, `${base.installBase}/${pkg.filename}`]));
 
-  assert.notEqual(outDir, root, 'Distribution output directory cannot be the repository root');
-  assert.notEqual(outDir, path.parse(outDir).root, 'Distribution output directory cannot be a filesystem root');
-  const staging = `${outDir}.tmp-${process.pid}-${Date.now()}`;
+  const outInfo = await inspectOutputDirectory({
+    root,
+    target: options.outDir || DEFAULT_OUT_DIR,
+    kind: 'distribution',
+    appId: app.appId,
+    inputPath,
+    verifyExistingDistribution: existingDir => verifyDistribution({ root, dir: existingDir, skipReadmeCheck: true })
+  });
+  const qrEnabled = options.qrDocDir !== null && options.qrDocDir !== false;
+  const qrInfo = qrEnabled
+    ? await inspectOutputDirectory({
+      root,
+      target: options.qrDocDir || DEFAULT_QR_DOC_DIR,
+      kind: 'qr-images',
+      appId: app.appId,
+      inputPath,
+      expectedQrEntries
+    })
+    : null;
+
+  const stamp = `${process.pid}-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+  const staging = path.join(path.dirname(outInfo.path), `.${path.basename(outInfo.path)}.tmp-${stamp}`);
+  const qrStaging = qrInfo
+    ? path.join(path.dirname(qrInfo.path), `.${path.basename(qrInfo.path)}.tmp-${stamp}`)
+    : null;
+  fs.mkdirSync(path.dirname(staging), { recursive: true });
   fs.rmSync(staging, { recursive: true, force: true });
   fs.mkdirSync(staging, { recursive: true });
+  if (qrStaging) {
+    fs.mkdirSync(path.dirname(qrStaging), { recursive: true });
+    fs.rmSync(qrStaging, { recursive: true, force: true });
+    fs.mkdirSync(qrStaging, { recursive: true });
+  }
 
   try {
-    const archiveFilename = path.basename(inputPath);
-    assert.ok(/\.zab$/i.test(archiveFilename), 'Distribution archive must use the .zab extension');
     copyFile(inputPath, path.join(staging, archiveFilename));
 
     const packages = [];
@@ -623,33 +658,63 @@ async function buildDistribution(options = {}) {
       archive: {
         filename: archiveFilename,
         size: outerBuffer.length,
-        sha256: sha256(outerBuffer)
+        sha256: inputSha256
       },
       packages
     };
     fs.writeFileSync(path.join(staging, 'distribution.json'), `${JSON.stringify(distribution, null, 2)}\n`);
+    writeOwnershipMarker(staging, { kind: 'distribution', appId: app.appId, version });
 
     const checksumLines = [];
-    for (const name of listFilesRecursive(staging).filter(name => name !== 'SHA256SUMS.txt').sort()) {
+    for (const name of listDistributionFiles(staging).filter(name => name !== 'SHA256SUMS.txt').sort()) {
       checksumLines.push(`${sha256(fs.readFileSync(path.join(staging, name)))}  ${name}`);
     }
     fs.writeFileSync(path.join(staging, 'SHA256SUMS.txt'), `${checksumLines.join('\n')}\n`);
 
-    fs.rmSync(outDir, { recursive: true, force: true });
-    fs.mkdirSync(path.dirname(outDir), { recursive: true });
-    fs.renameSync(staging, outDir);
+    // Complete verification of the staged distribution before touching any previous output.
+    await verifyDistribution({ root, dir: staging, skipReadmeCheck: true });
 
-    if (qrDocDir) {
-      fs.mkdirSync(qrDocDir, { recursive: true });
-      for (const [name, buffer] of qrBuffers) fs.writeFileSync(path.join(qrDocDir, name), buffer);
+    if (qrStaging) {
+      for (const [name, buffer] of qrBuffers) {
+        fs.writeFileSync(path.join(qrStaging, name), buffer);
+        const decoded = await decodeQrPng(fs.readFileSync(path.join(qrStaging, name)));
+        assert.equal(decoded.data, expectedQrEntries.get(name), `Staged QR payload mismatch for ${name}`);
+      }
+      writeOwnershipMarker(qrStaging, { kind: 'qr-images', appId: app.appId, version });
     }
+
     const readmePath = path.join(root, 'README.md');
-    if (options.updateReadme !== false) {
-      updateReadmeInstallation(readmePath, installationMarkdown(distribution));
+    let readmeUpdate = null;
+    if (options.updateReadme !== false && fs.existsSync(readmePath)) {
+      const current = fs.readFileSync(readmePath, 'utf8');
+      const start = current.indexOf(README_BEGIN);
+      const end = current.indexOf(README_END);
+      if (start !== -1 && end > start) {
+        readmeUpdate = {
+          path: readmePath,
+          previous: current,
+          next: current.slice(0, start) + installationMarkdown(distribution) + current.slice(end + README_END.length)
+        };
+      }
     }
-    return { root, inputPath, outDir, qrDocDir, distribution, plan };
+
+    const replacements = [{ target: outInfo.path, staging }];
+    if (qrInfo && qrStaging) replacements.push({ target: qrInfo.path, staging: qrStaging });
+    await commitDirectoryReplacements(replacements, {
+      afterInstall: async () => {
+        if (!readmeUpdate) return;
+        try {
+          fs.writeFileSync(readmeUpdate.path, readmeUpdate.next);
+        } catch (error) {
+          try { fs.writeFileSync(readmeUpdate.path, readmeUpdate.previous); } catch {}
+          throw error;
+        }
+      }
+    });
+    return { root, inputPath, inputSha256, outDir: outInfo.path, qrDocDir: qrInfo ? qrInfo.path : null, distribution, plan };
   } catch (error) {
     fs.rmSync(staging, { recursive: true, force: true });
+    if (qrStaging) fs.rmSync(qrStaging, { recursive: true, force: true });
     throw error;
   }
 }
@@ -672,6 +737,9 @@ async function verifyDistribution(options = {}) {
   assert.ok(typeof distribution.generatedAt === 'string' && !Number.isNaN(Date.parse(distribution.generatedAt)), 'distribution.json missing generation time');
   assert.equal(distribution.releaseTag, `v${distribution.version}`, 'distribution.json must use a version-specific release tag');
   assert.ok(Array.isArray(distribution.packages) && distribution.packages.length > 0, 'distribution.json has no packages');
+  if (lstatSafe(path.join(dir, OWNERSHIP_MARKER))) {
+    await validateOwnershipMarker(dir, { kind: 'distribution', appId: distribution.appId, version: distribution.version });
+  }
 
   const archivePath = path.join(dir, distribution.archive.filename);
   assert.ok(fs.existsSync(archivePath), `Missing full release archive ${distribution.archive.filename}`);
@@ -727,7 +795,7 @@ async function verifyDistribution(options = {}) {
     expectedFiles.add(destination);
   }
 
-  const actualFiles = listFilesRecursive(dir);
+  const actualFiles = listFilesRecursive(dir).filter(file => file !== OWNERSHIP_MARKER);
   for (const file of actualFiles) assert.ok(expectedFiles.has(file), `Unexpected file in distribution output: ${file}`);
   for (const file of expectedFiles) assert.ok(actualFiles.includes(file), `Missing expected distribution file: ${file}`);
 
@@ -749,7 +817,7 @@ async function verifyDistribution(options = {}) {
   for (const file of checksumEntries.keys()) assert.ok(expectedFiles.has(file), `SHA256SUMS.txt lists unexpected file ${file}`);
 
   const readmePath = path.join(root, 'README.md');
-  if (fs.existsSync(readmePath)) {
+  if (!options.skipReadmeCheck && fs.existsSync(readmePath)) {
     const readme = fs.readFileSync(readmePath, 'utf8');
     if (readme.includes(README_BEGIN) && readme.includes(README_END)) {
       const start = readme.indexOf(README_BEGIN);
@@ -760,57 +828,22 @@ async function verifyDistribution(options = {}) {
 
   const remoteResults = [];
   if (options.remote) {
-    for (const entry of distribution.packages) {
-      const url = entry.installUrl.startsWith(INSTALL_SCHEME)
-        ? `https://${entry.installUrl.slice(INSTALL_SCHEME.length)}`
-        : entry.downloadUrl;
-      assert.equal(url, entry.downloadUrl, `Install URL and download URL diverge for ${entry.id}`);
-      remoteResults.push(await verifyRemotePackage(entry, options.fetchImpl));
-    }
+    const results = await verifyRemoteRelease({
+      root,
+      dir,
+      distribution,
+      fetchImpl: options.fetchImpl,
+      sleep: options.sleep,
+      attempts: options.attempts,
+      delayMs: options.delayMs,
+      timeoutMs: options.timeoutMs,
+      maxBytes: options.maxBytes,
+      apiBaseUrl: options.apiBaseUrl,
+      allowedLegacyAssets: options.allowedLegacyAssets
+    });
+    remoteResults.push(...results);
   }
   return { distribution, dir, remoteResults };
-}
-
-async function verifyRemotePackage(entry, fetchImpl) {
-  const response = await fetchWithRedirects(entry.downloadUrl, { fetchImpl });
-  assert.equal(response.status, 200, `Remote ${entry.filename} returned HTTP ${response.status}`);
-  assert.equal(response.body.length, entry.size, `Remote ${entry.filename} size mismatch`);
-  assert.equal(sha256(response.body), entry.sha256, `Remote ${entry.filename} SHA-256 mismatch`);
-  return {
-    id: entry.id,
-    url: entry.downloadUrl,
-    status: response.status,
-    redirects: response.history.length,
-    contentType: response.headers.get('content-type'),
-    contentLength: response.headers.get('content-length'),
-    contentDisposition: response.headers.get('content-disposition'),
-    size: response.body.length,
-    sha256: entry.sha256
-  };
-}
-
-async function fetchWithRedirects(url, options = {}) {
-  const maxRedirects = options.maxRedirects ?? 10;
-  const fetchImpl = options.fetchImpl || fetch;
-  let current = url;
-  const history = [];
-  for (let attempt = 0; attempt <= maxRedirects; attempt++) {
-    const response = await fetchImpl(current, {
-      redirect: 'manual',
-      headers: { 'User-Agent': 'food-log-public-distribution-verifier' }
-    });
-    if ([301, 302, 303, 307, 308].includes(response.status)) {
-      const location = response.headers.get('location');
-      if (!location) throw new Error(`Redirect without Location header from ${current}`);
-      history.push({ status: response.status, location, url: current });
-      current = new URL(location, current).toString();
-      await response.arrayBuffer().catch(() => {});
-      continue;
-    }
-    const body = Buffer.from(await response.arrayBuffer());
-    return { status: response.status, headers: response.headers, body, url: current, history };
-  }
-  throw new Error(`Too many redirects while downloading ${url}`);
 }
 
 module.exports = {
@@ -839,5 +872,8 @@ module.exports = {
   verifyDistribution,
   verifyRemotePackage,
   fetchWithRedirects,
-  listFilesRecursive
+  fetchWithRetries,
+  listFilesRecursive,
+  listDistributionFiles,
+  OWNERSHIP_MARKER
 };

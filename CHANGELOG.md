@@ -9,6 +9,12 @@
   device bundle, `distribution.json`, complete checksums, local and remote
   verification, a reusable release workflow and distribution tests. GitHub-hosted
   QR scanning through Zepp remains experimental and unconfirmed on hardware.
+- Corrected release-tooling reliability: absolute/repository-relative archive
+  path handling, exact build-archive selection for `release:prepare`, removal of
+  dangling `.ip-package` manifest metadata, guarded output replacement with
+  rollback, full published-asset remote verification, draft release publication
+  after authenticated inventory validation, repository/tag/source validation and
+  end-to-end release pipeline tests.
 
 ## 0.8.16 (code 40) — 2026-12-17
 

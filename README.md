@@ -341,32 +341,71 @@ npm run distribution
 npm run verify:distribution
 npm run verify:distribution:remote   # after publishing
 npm run publish:distribution         # authenticated gh CLI; refuses to replace published packages
+npm run release:prepare              # tests + build + distribution from the exact new archive
 ```
 
+- `scripts/build-release.cjs` wraps the Zeus build, records the exact archive
+  produced by that invocation in `dist/last-build.json`, strips Zeus
+  intermediates (`.ip-package` together with the matching manifest
+  `bundleInfo.csc` reference), and verifies that exact absolute archive path.
+  `npm run release:prepare` passes that exact archive to the distribution step
+  instead of picking an older same-version archive. Explicit `--input` can
+  reproduce an intentionally selected published archive; automatic discovery
+  only considers `dist/` and rejects multiple same-version candidates as
+  ambiguous. The selected input path and SHA-256 are printed before extraction.
+- `scripts/verify-package.cjs` resolves explicit absolute or repository-relative
+  archive paths consistently with `build-distribution.cjs` (including the
+  `release-input/<archive>.zab` layout used by GitHub Actions) while preserving
+  automatic `dist/` discovery for existing build/preview commands.
 - `scripts/build-distribution.cjs` (with shared libraries in `scripts/lib/`)
   reads the multi-device `.zab` manifest as the source of truth and discovers
-  device bundles automatically. It never hardcodes the bundle/model/source
-  counts. It rejects missing, duplicate, ambiguous or unknown device mappings,
-  filename collisions, invalid nested archives, wrong app IDs/versions/names,
-  manifest MD5 mismatches and embedded pairing credentials.
+  device bundles automatically. It rejects missing, duplicate, ambiguous or
+  unknown device mappings, filename collisions, invalid nested archives, wrong
+  app IDs/versions/names, manifest MD5 mismatches, dangling manifest intermediate
+  references and embedded pairing credentials.
+- Output directory replacement is guarded: protected source paths, repository
+  root, filesystem root, input-archive overlaps, symlinks/junctions, arbitrary
+  non-empty directories and unrelated QR files are rejected. New/empty output
+  directories are allowed; previous generated outputs are replaced only when
+  identified by an ownership marker or verified generated-file inventory. The
+  complete staged distribution is verified before replacement and the previous
+  output is restored if replacement fails. The same safeguards apply to
+  configurable QR documentation directories.
 - Output is written to `release/distribution/`; current QR images are also
   written to `docs/install-qr/` and the generated block in this README is
   updated.
 - `scripts/verify-distribution.cjs` re-extracts/checks all packages, nested
   CRCs, licenses, credentials checks, SHA-256 checksums, and decodes every QR
-  image to compare it with the intended `zpkd1://` URL. `--remote` downloads
-  the versioned GitHub URLs (following redirects) and verifies size/SHA-256.
-- `scripts/publish-release.cjs` publishes verified files with the GitHub CLI.
-  It refuses to replace an already published `.zip`/`.zab` asset whose bytes
-  differ; versioned releases are immutable.
-- The GitHub Actions `CI` workflow runs tests and source verification. The
+  image to compare it with the intended `zpkd1://` URL. `--remote` performs
+  public unauthenticated verification of the published release inventory and
+  every published asset: `distribution.json` schema/content, `SHA256SUMS.txt`,
+  all device ZIPs, all decoded QR payloads, the full `.zab` archive,
+  compatibility documentation and license notices. It follows redirects,
+  enforces timeouts/size limits, retries temporary propagation failures with
+  bounds, avoids duplicate downloads, detects missing/duplicate/unexpected
+  assets, and allows only explicitly documented legacy assets such as the
+  original `install-qr.png` on `v0.8.17`.
+- `scripts/publish-release.cjs` requires the publishing repository to match
+  `distribution.repository`, validates the tag against `app.json` and the tagged
+  source revision, creates new releases as drafts, uploads assets, validates the
+  authenticated release inventory (names, sizes and SHA-256 digests), publishes
+  the draft only after validation, and then runs public unauthenticated remote
+  verification. Failed new releases stay drafts (or are returned to draft if
+  public verification fails); interrupted uploads can be retried safely; existing
+  published release status is never silently changed; already published
+  `.zip`/`.zab` packages are never replaced with different bytes.
+- The GitHub Actions `CI` workflow runs application tests, distribution tests
+  (including an end-to-end mocked release workflow) and source verification. The
   `Release distribution` workflow is manually dispatched after the maintainer
   uploads the completed full `.zab` from a local Zeus build to a draft release:
-  it verifies the archive, generates packages/QRs/manifest, verifies them,
-  publishes the remaining assets and checks the remote downloads. This avoids
-  storing developer Zepp credentials in GitHub Actions. It uses the built-in
-  `GITHUB_TOKEN` and requires no personal tokens, Zepp-hosted preview uploads or
-  temporary signed CDN URLs.
+  it validates the workflow tag through environment variables before
+  downloading, verifies the tagged source revision matches `app.json`, requires
+  exactly one full `.zab` asset, downloads into `release-input/`, verifies the
+  archive using its absolute path, generates and verifies distribution
+  packages/QRs/manifest, checks committed QR docs, and then uploads/publishes
+  through `publish-release.cjs`. This avoids storing developer Zepp credentials
+  in GitHub Actions. It uses the built-in `GITHUB_TOKEN` and requires no
+  personal tokens, Zepp-hosted preview uploads or temporary signed CDN URLs.
 
 The integrated Health Bridge Android installer fallback described in the
 distribution design is **not** implemented in this release. It should only be

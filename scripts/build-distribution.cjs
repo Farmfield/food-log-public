@@ -35,9 +35,10 @@ async function main() {
     return;
   }
   const root = options.root ? path.resolve(options.root) : path.resolve(__dirname, '..');
-  const result = await buildDistribution({ ...options, root, repository: options.repository || DEFAULT_REPOSITORY });
+  const result = await buildDistribution({ ...options, root, repository: options.repository || DEFAULT_REPOSITORY, logger: line => console.log(line) });
   const { distribution, outDir } = result;
   console.log(`Built distribution for ${distribution.appName} ${distribution.version} (${distribution.packages.length} device packages) in ${outDir}`);
+  console.log(`Input archive: ${result.inputPath} (SHA-256 ${result.inputSha256})`);
   for (const pkg of distribution.packages) {
     console.log(`  ${pkg.id}: ${pkg.filename} (${pkg.size} bytes, ${pkg.deviceSources.length} sources, ${pkg.models.length} models)`);
   }

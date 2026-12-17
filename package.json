@@ -5,7 +5,7 @@
   "type": "module",
   "description": "Food logging for round Amazfit watches, with Health Bridge Public",
   "scripts": {
-    "build": "node scripts/zeus.cjs build --js2bin=false && node scripts/package-notices.cjs && npm run verify",
+    "build": "node scripts/build-release.cjs",
     "preview": "node scripts/zeus.cjs preview --js2bin=false",
     "test": "node --test tests/*.test.js",
     "verify": "node scripts/verify-package.cjs",
@@ -14,7 +14,7 @@
     "verify:distribution": "node scripts/verify-distribution.cjs",
     "verify:distribution:remote": "node scripts/verify-distribution.cjs --remote",
     "publish:distribution": "node scripts/publish-release.cjs",
-    "release:prepare": "npm test && npm run build && npm run distribution && npm run verify:distribution",
+    "release:prepare": "npm test && node scripts/release-prepare.cjs",
     "prebuild": "node scripts/prepare-targets.cjs",
     "prepreview": "node scripts/prepare-targets.cjs"
   },
