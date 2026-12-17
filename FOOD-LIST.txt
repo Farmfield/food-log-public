@@ -1,0 +1,47 @@
+Food Log 0.7.12 - fixed portions and nutrients
+Updated 2026-12-02
+All quantities in grams per portion; ~ = estimated. Total sugar is already part of carbohydrate.
+Whey-80 uses water. Source/recipe details: food-catalog.sources.json
+
+MEAL
+Green apple (1 medium apple): 95 kcal; carbs 25.1, protein 0.5, fat 0.3; sugar ~18.9, fibre 4.4
+Banana (1 medium banana): 105 kcal; carbs 27, protein 1.3, fat 0.4; sugar ~14, fibre 3.1
+Grapes (500 g): 335 kcal; carbs 83.5, protein 3.5, fat 1.5; sugar ~78.5, fibre ~5
+Thai red curry (With rice / serving): 750 kcal; carbs 90, protein 35, fat 27; sugar ~10, fibre ~6
+Thai fried shrimp (With rice / no sauce): 1100 kcal; carbs 140, protein 42, fat 41; sugar ~4, fibre ~4
+Spareribs + fries (500 g bone-in +250 g fries): 1400 kcal; carbs 102, protein 67, fat 79; sugar ~8, fibre ~10
+Spaghetti + bacon (400 g cooked +130 g fried): 1048 kcal; carbs 103.85, protein 55.8, fat 43.6; sugar ~3.05, fibre ~2.8
+Spaghetti + meatballs (400 g cooked +200 g meatballs): 952 kcal; carbs 119.2, protein 42.8, fat 32; sugar ~5.4, fibre ~3.4
+Spaghetti + chili (300 g cooked +250 g sauce): 900 kcal; carbs 100, protein 60, fat 29; sugar ~16, fibre ~5
+Entrecote + bea (250 g meat +70 g Rydbergs): 955 kcal; carbs 0.49, protein 50.63, fat 84.3; sugar 0.28, fibre ~0
+Karre + bea (200 g meat +100 g sauce): 990 kcal; carbs 0.7, protein 40.9, fat 94; sugar 0.4, fibre ~0
+Aviko Crunch pommes (250 g frozen / no added oil): 383 kcal; carbs 67.5, protein 6.25, fat 8.75; sugar 2.5, fibre 6.25
+Scan schnitzel (2 x100 g): 460 kcal; carbs 24, protein 30, fat 26; sugar 4.6, fibre ~2
+Buffalo wings (500 g bone-in / estimate): 675 kcal; carbs 6, protein 63, fat 45; sugar 3, fibre ~0
+Rod polse + bread (185 g sausage +162 g bread): 979 kcal; carbs 93.72, protein 36.13, fat 45.84; sugar 14.86, fibre ~3.56
+Garant garlic baguette (1 baguette /175 g): 529 kcal; carbs 66.5, protein 12.08, fat 22.75; sugar ~3.5, fibre ~3.5
+Whey-80 Chocolate (37 g powder / with water): 143 kcal; carbs 2.41, protein 27.01, fat 2.7; sugar 2.15, fibre ~0.37
+
+Abisko + medwurst x1 (1 bread /4 medwurst slices): 214 kcal; carbs 23.83, protein 6.53, fat 9.79; sugar ~5.22, fibre ~1.56
+Abisko + medwurst x2 (2 breads /8 medwurst slices): 427 kcal; carbs 47.66, protein 13.06, fat 19.58; sugar ~10.45, fibre ~3.12
+
+SNACKS
+Barebells Cookies (Cookies & Cream /55 g): 194 kcal; carbs 17, protein 20, fat 6.8; sugar 0.9, fibre ~3.3
+Nicks Kexchoklad (Chocolate Wafer /35 g): 165 kcal; carbs 12, protein 3.2, fat 13; sugar 4.2, fibre 4.9
+Tupla (85 g): 394 kcal; carbs 54.4, protein 5.36, fat 17; sugar 47.6, fibre ~1
+Kina Snacks (130 g / Fazer reference): 702 kcal; carbs 74.1, protein 9.75, fat 39; sugar 63.7, fibre ~1.3
+Marabou M Peanut (135 g): 693 kcal; carbs 79.65, protein 12.42, fat 35.1; sugar 79.65, fibre 4.86
+Losgodis 150 g (Generic candy mix): 570 kcal; carbs 132, protein 4.5, fat 3; sugar ~115.5, fibre ~0
+Losgodis 250 g (Generic candy mix): 950 kcal; carbs 220, protein 7.5, fat 5; sugar ~192.5, fibre ~0
+Pagen Gifflar (Kanel /300 g): 1119 kcal; carbs 156, protein 21.9, fat 42; sugar 57, fibre ~6
+Dazzley Mandelkubb (250 g): 1003 kcal; carbs 162.5, protein 16.75, fat 30; sugar 67.5, fibre ~2.5
+Jacky pudding (Chocolate /120 g): 137 kcal; carbs 21.6, protein 4.8, fat 3.36; sugar 19.2, fibre ~0.6
+GB Glace Nougat (Whole tub /500 ml): 620 kcal; carbs 75, protein 8, fat 30.5; sugar 65, fibre ~1.5
+OLW Cheez Cruncherz (Whole bag /225 g): 1328 kcal; carbs 99, protein 18.23, fat 96.75; sugar 4.05, fibre ~2.25
+Estrella Grillchips (40 g): 207 kcal; carbs 18.4, protein 2.2, fat 13.2; sugar 0.32, fibre 2.2
+
+DRINK
+Mellanmjolk (1.5% /33 cl): 155 kcal; carbs 15.51, protein 11.55, fat 4.95; sugar 15.51, fibre 0
+Soda 33 cl (Regular / with sugar): 139 kcal; carbs 34.98, protein 0, fat 0; sugar 34.98, fibre 0
+Soda 50 cl (Regular / with sugar): 210 kcal; carbs 53, protein 0, fat 0; sugar 53, fibre 0
+Coffee + milk +3 sugars (30 cl /10 cl milk /3 cubes): 90 kcal; carbs 15.05, protein 3.7, fat 1.5; sugar ~15.05, fibre 0

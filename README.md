@@ -1,0 +1,87 @@
+# Food Log Public — Amazfit watch app
+
+Open-source watch app maintained by Farmfield. You can clone, build, modify,
+and fork it under the [MIT license](LICENSE). External contributions are not
+accepted; see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+Zepp OS watch app for Amazfit Balance 2 and Active Max. App ID **20016**.
+
+Meal, sweet and drink pickers with a combined calorie total. Saved meals are
+sent over the phone-local Health Bridge relay and written to Health Connect.
+Tap the calorie panel to view today’s totals and meal cards directly in Food Log. Health Overview is optional.
+
+- Version: **0.8.15** (version code 39)
+- Target: 480 × 480, Balance 2 and Active Max
+- Companion: **Health Bridge Public** Android app (required for phone-side saving;
+  distributed separately)
+
+## Download the watch app
+
+Download the `.zab` watch app package from
+[GitHub Releases](https://github.com/Farmfield/food-log-public/releases/latest).
+GitHub also provides source archives for each release. This repository contains
+the Zepp OS watch app, phone-side Zepp service, and Zepp settings page; the
+Health Bridge Android companion is a separate project.
+
+The initial release package targets **Balance 2**. Active Max source and assets
+are included, but a separate Active Max release package is not provided.
+
+The download is a developer package, not a Zepp App Store listing. Installing
+through a Zepp developer preview requires a freshly generated preview QR.
+Release files do not contain a permanent installation QR or a pairing token.
+
+## Build
+
+```powershell
+git clone https://github.com/Farmfield/food-log-public.git
+cd food-log-public
+npm ci
+npm test
+npm run build
+npm run preview
+```
+
+`npm run preview` uploads through Zeus and writes `install-qr.png` and
+`preview-url.txt`. Scan the QR with Zepp Developer Mode.
+Build output is written to `dist/`; `npm run build` also verifies the package.
+Zeus requires a Zepp developer account and its device catalogue. If prompted,
+sign in with `npx zeus login` before generating a preview.
+
+For Balance 2 firmware that rejects a hosted preview with HTTP 400 / resources
+do not exist, generate a local Wi-Fi preview instead (replace the address with
+your PC's LAN IPv4 and connect the phone to the same network):
+
+```powershell
+npm run preview -- --local --host <PC-LAN-IPv4>
+```
+
+Every preview upload invalidates the previous QR token. Use only the newest
+`install-qr.png`. All six classic and latest-firmware Balance 2 device sources
+are declared in the manifest.
+
+## Pairing with Health Bridge Public
+
+1. Open Health Bridge Public on Android and allow nutrition read/write access. In Settings → Watch pairing, copy the pairing token.
+2. Open Food Log Public settings in Zepp on the phone and paste the token. If you regenerate it, paste the new value here.
+3. Open Food Log Public on the watch and tap Sync foods. The widget shows the latest same-day summary cached by the app.
+
+The relay uses phone loopback port 52841. Only one Health Bridge edition can listen on that port at a time. ID 20016 is for local previews. Use the assigned Zepp Console ID before publishing.
+
+## Documentation
+
+- `FOOD-LIST.txt` — catalogue reference.
+- `food-catalog.sources.json` — nutrient and portion source assumptions.
+
+The watch app never writes health records directly. Health Bridge owns the
+authenticated loopback endpoint and the Health Connect write.
+
+## License and maintenance
+
+Project code and original assets are licensed under MIT. Bundled Noto Sans
+fonts retain their [SIL Open Font License](LICENSE-NotoSans.txt). Roboto font
+licenses are included alongside the fonts under `assets/`. Dependencies retain
+their respective licenses.
+
+This is a maintainer-controlled project. Issues, pull requests, Discussions,
+and the wiki are disabled. Cloning and independent forks remain welcome under
+the license; no support or future updates are promised.

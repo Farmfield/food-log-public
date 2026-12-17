@@ -1,0 +1,172 @@
+{
+  "configVersion": "v3",
+  "app": {
+    "appId": 20016,
+    "appName": "Food Log Public",
+    "appType": "app",
+    "version": {
+      "name": "0.8.15",
+      "code": 39
+    },
+    "icon": "icon.png",
+    "vender": "Farmfield",
+    "description": "Log favourite foods, snacks and drinks"
+  },
+  "runtime": {
+    "apiVersion": {
+      "minVersion": "3.0.0",
+      "target": "3.0.0",
+      "compatible": "3.0.0"
+    }
+  },
+  "permissions": [
+    "device:os.ble",
+    "device:os.local_storage",
+    "data:user.hd.calorie"
+  ],
+  "targets": {
+    "active-max": {
+      "designWidth": 480,
+      "module": {
+        "page": {
+          "pages": [
+            "page/index",
+            "page/food"
+          ]
+        },
+        "app-side": {
+          "path": "app-side/index"
+        },
+        "app-widget": {
+          "widgets": [
+            {
+              "path": "app-widget/index",
+              "icon": "icon.png",
+              "name": "Food Log",
+              "runtime": {
+                "type": "js"
+              }
+            }
+          ]
+        },
+        "secondary-widget": {
+          "widgets": [
+            {
+              "path": "secondary-widget/index",
+              "icon": "icon.png",
+              "name": "Food Log",
+              "runtime": {
+                "type": "js"
+              },
+              "i18n": {
+                "en-US": {
+                  "name": "Food Log"
+                }
+              },
+              "preview": "food-preview.png"
+            }
+          ]
+        },
+        "setting": {
+          "path": "setting/index"
+        }
+      },
+      "platforms": [
+        {
+          "name": "Active Max",
+          "deviceSource": 10813697
+        },
+        {
+          "name": "Active Max",
+          "deviceSource": 10813699
+        }
+      ]
+    },
+    "balance-2": {
+      "designWidth": 480,
+      "module": {
+        "page": {
+          "pages": [
+            "page/index",
+            "page/food"
+          ]
+        },
+        "app-side": {
+          "path": "app-side/index"
+        },
+        "app-widget": {
+          "widgets": [
+            {
+              "path": "app-widget/index",
+              "icon": "icon.png",
+              "name": "Food Log",
+              "runtime": {
+                "type": "js"
+              }
+            }
+          ]
+        },
+        "secondary-widget": {
+          "widgets": [
+            {
+              "path": "secondary-widget/index",
+              "icon": "icon.png",
+              "name": "Food Log",
+              "runtime": {
+                "type": "js"
+              },
+              "i18n": {
+                "en-US": {
+                  "name": "Food Log"
+                }
+              },
+              "preview": "food-preview.png"
+            }
+          ]
+        },
+        "setting": {
+          "path": "setting/index"
+        }
+      },
+      "platforms": [
+        {
+          "name": "Balance 2",
+          "deviceSource": 9568512
+        },
+        {
+          "name": "Balance 2",
+          "deviceSource": 9568513
+        },
+        {
+          "name": "Balance 2",
+          "deviceSource": 9568515
+        },
+        {
+          "name": "Balance 2",
+          "deviceSource": 9572608
+        },
+        {
+          "name": "Balance 2",
+          "deviceSource": 9572609
+        },
+        {
+          "name": "Balance 2",
+          "deviceSource": 9572611
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "en-US": {
+      "appName": "Food Log Public",
+      "app-widget": {
+        "widgets": [
+          {
+            "name": "Food Log"
+          }
+        ]
+      }
+    }
+  },
+  "defaultLanguage": "en-US"
+}

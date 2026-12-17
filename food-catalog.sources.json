@@ -1,0 +1,906 @@
+{
+  "status": "Initial catalogue defaults implemented; estimates and portion assumptions retained",
+  "researched": "2026-12-01",
+  "ui": {
+    "home": [
+      "Meal",
+      "Snacks",
+      "Drink"
+    ],
+    "mealPage": [
+      "Food1",
+      "Food2",
+      "Food3",
+      "Save meal"
+    ],
+    "selection": "independent single-choice scroll lists; names visible before save",
+    "returnAfterSave": "home, only after confirmed saved",
+    "saveTransport": "existing Androidhelper ->HealthConnect"
+  },
+  "sources": {
+    "fruit": "Existing phone Zepp analysis: Apple180g95kcal, Banana120g105kcal; green variety not separately verified",
+    "grapes": "https://fcdb.fooddata.dk/food/11/54",
+    "curry": "https://www.ica.se/recept/kyckling-i-rod-curry-723330/",
+    "shrimp": "https://www.kalorier.se/raekor",
+    "ribs": "https://www.jogofuel.com/sv/livsmedel/revbensspjall",
+    "fries": "https://www.testfakta.se/sites/default/files/2024-09/Pommes%20frites%20%28240925%29.pdf",
+    "pasta": "https://matdata.se/sv/livsmedel/pasta-kokt-u-salt-846/",
+    "bacon": "https://soknaringsinnehall.livsmedelsverket.se/Home/FoodDetails/1004?kategoriId=&sokord=&soktyp=1",
+    "meatballs": "https://www.dabas.com/productsheet/07300299081005",
+    "entrecote": "https://www.scan.se/vara-produkter/produkter/entrecote/",
+    "pork": "https://handla.ica.se/produkt/2976802",
+    "bea": "https://www.rydbergs.se/produkter/bearnaise-450-ml/",
+    "schnitzel": "https://handla.ica.se/produkt/2101400",
+    "wings": "https://www.guldfageln.se/produkter/buffalo-wings/",
+    "polse": "https://www.spchark.se/sp-korvar/produkt/roda-polser/",
+    "bread": "https://www.pagen.se/produkter/korvbrod-hamburgerbrod/korvbrod/",
+    "barebells": "https://barebells.com/product/cookies-cream/",
+    "nicks": "https://nicks.se/products/chocolate-wafer-24-x-35g",
+    "tupla": "https://www.finskabutiken.se/sortiment/godis/tupla-kingsize",
+    "kina": "https://www.dabas.com/productsheet/06416453039865",
+    "mpeanut": "https://www.mathem.se/se/products/65415-marabou-m-peanut-partysize/",
+    "candy": "https://swenurse.se/download/18.58da4a5619a0a2a7dc94650d/1761816507676/Grupptr%C3%A4ff%202%20med%20Region%20Stockholms%20logga.pdf",
+    "gifflar": "https://www.pagen.no/produkter/sotbakst/gifflar-kanel/",
+    "kubb": "https://www.mathem.se/se/products/5941-dazzley-mandelkubb-garant/",
+    "jacky": "https://www.ekstroms.se/produkter/jacky-chokladpudding-3/",
+    "milk": "https://www.garantskafferiet.se/vara-produkter/mejeri/mjolk/mellanmjolk-15-/",
+    "soda": "https://www.coca-cola.com/se/sv/brands/coca-cola",
+    "cooked-pork-ribs": "https://www.livsmedelsverket.se/globalassets/publikationsdatabas/pm/2020/pm-2020-kott-och-chark-2015.pdf",
+    "ketchup": "https://www.felix.se/produkt/tomatketchup-500-g/",
+    "garlic-baguette": "https://production.garantskafferiet.se/vara-produkter/fryst/brod--kakor/baguetter---garant/",
+    "aviko-crunch": "https://www.aviko.se/produkter",
+    "gb-nougat": "https://www.gb.se/p/gb-gr%C3%A4ddglass-vanilj-med-nougat.html/08711327462762",
+    "sugar-cubes": "https://www.dansukker.se/se/produkter/alla-produkter/snabbitsocker-1-kg",
+    "whey80-chocolate": "https://www.starnutrition.se/whey-80-1-kg-choklad/585.html",
+    "cheez-cruncherz225": "https://handla.ica.se/produkt/1485149",
+    "olw-official": "https://www.olw.se/product/cheez-cruncherz-21x225g/",
+    "grillchips40": "https://www.estrella.se/produkter/grillchips/",
+    "gb-nougat-label": "https://www.matspar.se/produkt/dessertglass-5dl-gb-graddglass-2",
+    "abisko": "https://www.polarbrod.se/vara-brod/abisko/",
+    "parsons-medwurst": "https://www.parsons.se/produkter/produkter/cognacsmedwurst/"
+  },
+  "items": [
+    {
+      "category": "meal",
+      "id": "apple",
+      "name": "Apple (green)",
+      "kcal": 95,
+      "assumptions": "One medium apple, approx180g edible; existing generic apple estimate, not cultivar-specific",
+      "sourceKeys": [
+        "fruit"
+      ],
+      "confidence": "estimate",
+      "nutrients": {
+        "carbohydrates": 25.1,
+        "protein": 0.5,
+        "fatTotal": 0.3,
+        "fiber": 4.4,
+        "sugar": 18.9
+      },
+      "nutrientsEstimated": true,
+      "nutrientAssumptions": "Existing phone Zepp analysis: 25.1g carbs,0.5g protein,0.3g fat,4.4g fibre per180g apple.",
+      "sugarEstimated": true,
+      "fiberEstimated": false,
+      "sugarFiberNote": "Per listed portion. Sugar is total sugars and already included in carbohydrate, not additional energy. Sugar estimated from generic ingredients/recipe. Fibre uses existing label/reference value or zero for milk/sugared drinks."
+    },
+    {
+      "category": "meal",
+      "id": "banana",
+      "name": "Banana",
+      "kcal": 105,
+      "assumptions": "One medium banana, approx120g peeled; existing Zepp estimate",
+      "sourceKeys": [
+        "fruit"
+      ],
+      "confidence": "estimate",
+      "nutrients": {
+        "carbohydrates": 27,
+        "protein": 1.3,
+        "fatTotal": 0.4,
+        "fiber": 3.1,
+        "sugar": 14
+      },
+      "nutrientsEstimated": true,
+      "nutrientAssumptions": "Existing phone Zepp analysis: 27g carbs,1.3g protein,0.4g fat,3.1g fibre per120g banana.",
+      "sugarEstimated": true,
+      "fiberEstimated": false,
+      "sugarFiberNote": "Per listed portion. Sugar is total sugars and already included in carbohydrate, not additional energy. Sugar estimated from generic ingredients/recipe. Fibre uses existing label/reference value or zero for milk/sugared drinks."
+    },
+    {
+      "category": "meal",
+      "id": "grapes",
+      "name": "Grapes 500g",
+      "kcal": 335,
+      "assumptions": "500g edible grapes; 67kcal/100g; exclude stems",
+      "sourceKeys": [
+        "grapes"
+      ],
+      "confidence": "estimate",
+      "nutrients": {
+        "carbohydrates": 83.5,
+        "protein": 3.5,
+        "fatTotal": 1.5,
+        "sugar": 78.5,
+        "fiber": 5
+      },
+      "nutrientsEstimated": true,
+      "nutrientAssumptions": "Generic grape estimate per100g C16.7/P0.7/F0.3, scaled500g; cultivar unknown.",
+      "sugarEstimated": true,
+      "fiberEstimated": true,
+      "sugarFiberNote": "Per listed portion. Sugar is total sugars and already included in carbohydrate, not additional energy. Sugar estimated from generic ingredients/recipe. Fibre is a rough ingredient estimate where the label omits it; zero for meat/oil-heavy dishes means rounded negligible fibre."
+    },
+    {
+      "category": "meal",
+      "id": "thai-curry",
+      "name": "Thai red curry with rice",
+      "kcal": 750,
+      "assumptions": "Provisional restaurant-sized serving, approx300g curry +250g cooked rice. Fixed planning estimate; ICA home recipe628kcal provides context only",
+      "sourceKeys": [
+        "curry"
+      ],
+      "confidence": "rough_estimate",
+      "nutrients": {
+        "carbohydrates": 90,
+        "protein": 35,
+        "fatTotal": 27,
+        "sugar": 10,
+        "fiber": 6
+      },
+      "nutrientsEstimated": true,
+      "nutrientAssumptions": "ROUGH serving estimate C90/P35/F27, representing cooked rice plus chicken/coconut curry. Exact restaurant recipe and portion unknown.",
+      "sugarEstimated": true,
+      "fiberEstimated": true,
+      "sugarFiberNote": "Per listed portion. Sugar is total sugars and already included in carbohydrate, not additional energy. Sugar estimated from generic ingredients/recipe. Fibre is a rough ingredient estimate where the label omits it; zero for meat/oil-heavy dishes means rounded negligible fibre."
+    },
+    {
+      "category": "meal",
+      "id": "thai-shrimp",
+      "name": "Thai fried shrimp with rice",
+      "kcal": 1100,
+      "assumptions": "Assume200g battered fried shrimp at390kcal/100g +approx250g rice at128kcal/100g =>1100",
+      "sourceKeys": [
+        "shrimp"
+      ],
+      "confidence": "rough_estimate",
+      "nutrients": {
+        "carbohydrates": 140,
+        "protein": 42,
+        "fatTotal": 41,
+        "sugar": 4,
+        "fiber": 4
+      },
+      "nutrientsEstimated": true,
+      "nutrientAssumptions": "ROUGH serving estimate C140/P42/F41 for200g battered fried shrimp plus250g cooked rice; batter and absorbed oil unknown.",
+      "sugarEstimated": true,
+      "fiberEstimated": true,
+      "sugarFiberNote": "Per listed portion. Sugar is total sugars and already included in carbohydrate, not additional energy. Sugar estimated from generic ingredients/recipe. Fibre is a rough ingredient estimate where the label omits it; zero for meat/oil-heavy dishes means rounded negligible fibre."
+    },
+    {
+      "category": "meal",
+      "id": "ribs-fries",
+      "name": "Spareribs500g +fries250g",
+      "kcal": 1400,
+      "assumptions": "User reports500g bone-in ribs yields200-250g edible meat. Default225g cooked meat x283kcal/100g +250g finished deep-fried fries x300kcal/100g =1387kcal, rounded1400. Glaze not separately included.",
+      "sourceKeys": [
+        "ribs",
+        "fries"
+      ],
+      "confidence": "estimate",
+      "nutrients": {
+        "carbohydrates": 102,
+        "protein": 67,
+        "fatTotal": 79,
+        "sugar": 8,
+        "fiber": 10
+      },
+      "nutrientsEstimated": true,
+      "nutrientAssumptions": "ROUGH estimate C102/P67/F79 using225g edible cooked ribs (500g includes bones) plus250g generic finished deep-fried fries. Separate Aviko entry uses frozen/as-sold values.",
+      "sugarEstimated": true,
+      "fiberEstimated": true,
+      "sugarFiberNote": "Per listed portion. Sugar is total sugars and already included in carbohydrate, not additional energy. Sugar estimated from generic ingredients/recipe. Fibre is a rough ingredient estimate where the label omits it; zero for meat/oil-heavy dishes means rounded negligible fibre."
+    },
+    {
+      "category": "meal",
+      "id": "pasta-bacon",
+      "name": "Spaghetti/bacon",
+      "kcal": 1048,
+      "assumptions": "400g cooked pasta x128/100 +130g COOKED bacon x412/100. If130g is pack/raw weight recalculate",
+      "sourceKeys": [
+        "pasta",
+        "bacon"
+      ],
+      "confidence": "estimate",
+      "nutrients": {
+        "carbohydrates": 103.85,
+        "protein": 55.8,
+        "fatTotal": 43.6,
+        "sugar": 3.05,
+        "fiber": 2.8
+      },
+      "nutrientsEstimated": true,
+      "nutrientAssumptions": "Estimate:400g cooked pasta C25.8/P4.2/F0.5 per100g plus130g cooked bacon proxy C0.5/P30/F32 per100g; bacon cooking/draining varies.",
+      "sugarEstimated": true,
+      "fiberEstimated": true,
+      "sugarFiberNote": "Per listed portion. Sugar is total sugars and already included in carbohydrate, not additional energy. Sugar estimated from generic ingredients/recipe. Fibre is a rough ingredient estimate where the label omits it; zero for meat/oil-heavy dishes means rounded negligible fibre."
+    },
+    {
+      "category": "meal",
+      "id": "pasta-meatballs",
+      "name": "Spaghetti/meatballs",
+      "kcal": 952,
+      "assumptions": "400g cooked pasta x128/100 +200g meatballs x220/100; generic meatball proxy Scan20g",
+      "sourceKeys": [
+        "pasta",
+        "meatballs"
+      ],
+      "confidence": "estimate",
+      "nutrients": {
+        "carbohydrates": 119.2,
+        "protein": 42.8,
+        "fatTotal": 32,
+        "sugar": 5.4,
+        "fiber": 3.4
+      },
+      "nutrientsEstimated": true,
+      "nutrientAssumptions": "400g cooked pasta C25.8/P4.2/F0.5 per100g plus200g Scan meatball proxy C8/P13/F15 per100g; actual meatballs unconfirmed.",
+      "sugarEstimated": true,
+      "fiberEstimated": true,
+      "sugarFiberNote": "Per listed portion. Sugar is total sugars and already included in carbohydrate, not additional energy. Sugar estimated from generic ingredients/recipe. Fibre is a rough ingredient estimate where the label omits it; zero for meat/oil-heavy dishes means rounded negligible fibre."
+    },
+    {
+      "category": "meal",
+      "id": "pasta-chili",
+      "name": "Spaghetti/chili meatsauce",
+      "kcal": 900,
+      "assumptions": "300g COOKED egg pasta at132kcal/100g +250g finished sauce. Ketchup is user-reported25-33percent BY VOLUME when cooking; model approx75g ketchup at80kcal/100g and175g cooked mince mixture at250kcal/100g. Volume-to-weight and evaporation are approximate.",
+      "sourceKeys": [],
+      "confidence": "estimate",
+      "nutrients": {
+        "carbohydrates": 100,
+        "protein": 60,
+        "fatTotal": 29,
+        "sugar": 16,
+        "fiber": 5
+      },
+      "nutrientsEstimated": true,
+      "nutrientAssumptions": "ROUGH estimate C100/P60/F29 for300g cooked egg pasta plus250g mince/ketchup sauce. Preserves user ketchup25-33percent by volume assumption; finished recipe mass unknown.",
+      "sugarEstimated": true,
+      "fiberEstimated": true,
+      "sugarFiberNote": "Per listed portion. Sugar is total sugars and already included in carbohydrate, not additional energy. Sugar estimated from generic ingredients/recipe. Fibre is a rough ingredient estimate where the label omits it; zero for meat/oil-heavy dishes means rounded negligible fibre."
+    },
+    {
+      "category": "meal",
+      "id": "entrecote-bea",
+      "name": "Entrecote/bearnaise",
+      "kcal": 955,
+      "assumptions": "250g raw entrecote at Scan reference 200kcal/100g =500; 70g Rydbergs bearnaise at650kcal/100g =455. Total955kcal. Added cooking fat excluded.",
+      "sourceKeys": [
+        "entrecote",
+        "bea"
+      ],
+      "confidence": "estimate",
+      "nutrients": {
+        "carbohydrates": 0.49,
+        "protein": 50.63,
+        "fatTotal": 84.3,
+        "sugar": 0.28,
+        "fiber": 0
+      },
+      "nutrientsEstimated": false,
+      "nutrientAssumptions": "250g Scan raw steak C0/P20/F13 per100g plus70g Rydbergs C0.7/P0.9/F74 per100g; excludes cooking fat.",
+      "sugarEstimated": false,
+      "fiberEstimated": true,
+      "sugarFiberNote": "Per listed portion. Sugar is total sugars and already included in carbohydrate, not additional energy. Sugar uses the product label/reference source listed above. Fibre is a rough ingredient estimate where the label omits it; zero for meat/oil-heavy dishes means rounded negligible fibre."
+    },
+    {
+      "category": "meal",
+      "id": "pork-bea",
+      "name": "Karre/bearnaise",
+      "kcal": 990,
+      "assumptions": "Assume200g RAW pork170kcal/100g +100g Rydbergs bearnaise650. If200g cooked, use appropriate cooked meat value; no fries/extra cooking fat included",
+      "sourceKeys": [
+        "pork",
+        "bea"
+      ],
+      "confidence": "estimate",
+      "nutrients": {
+        "carbohydrates": 0.7,
+        "protein": 40.9,
+        "fatTotal": 94,
+        "sugar": 0.4,
+        "fiber": 0
+      },
+      "nutrientsEstimated": true,
+      "nutrientAssumptions": "Estimate200g raw pork C0/P20/F10 per100g plus100g Rydbergs C0.7/P0.9/F74 per100g; pork fat varies.",
+      "sugarEstimated": false,
+      "fiberEstimated": true,
+      "sugarFiberNote": "Per listed portion. Sugar is total sugars and already included in carbohydrate, not additional energy. Sugar uses the product label/reference source listed above. Fibre is a rough ingredient estimate where the label omits it; zero for meat/oil-heavy dishes means rounded negligible fibre."
+    },
+    {
+      "category": "meal",
+      "id": "fries",
+      "name": "Aviko SuperCrunch Original 250g",
+      "kcal": 383,
+      "assumptions": "Aviko SuperCrunch Premium Fries Original retail750g bag:153kcal/100g as sold. User portion250g frozen=382.5kcal, rounded383. Oven/airfryer with no extra oil assumed; not250g cooked weight and not deep-fried.",
+      "sourceKeys": [
+        "aviko-crunch"
+      ],
+      "confidence": "label_portion",
+      "nutrients": {
+        "carbohydrates": 67.5,
+        "protein": 6.25,
+        "fatTotal": 8.75,
+        "fiber": 6.25,
+        "sugar": 2.5
+      },
+      "nutrientsEstimated": false,
+      "nutrientAssumptions": "Aviko official per100g C27/P2.5/F3.5/fibre2.5 scaled250g frozen/as-sold; no added oil.",
+      "sugarEstimated": false,
+      "fiberEstimated": false,
+      "sugarFiberNote": "Per listed portion. Sugar is total sugars and already included in carbohydrate, not additional energy. Sugar uses the product label/reference source listed above. Fibre uses existing label/reference value or zero for milk/sugared drinks."
+    },
+    {
+      "category": "meal",
+      "id": "schnitzel",
+      "name": "Scan schnitzel2x100g",
+      "kcal": 460,
+      "assumptions": "Current600g Scan product230kcal/100g x200g. Older Svensk Schnitzel sources250-260 differ; confirm actual pack; extra frying fat excluded",
+      "sourceKeys": [
+        "schnitzel"
+      ],
+      "confidence": "label_variant_unconfirmed",
+      "nutrients": {
+        "carbohydrates": 24,
+        "protein": 30,
+        "fatTotal": 26,
+        "sugar": 4.6,
+        "fiber": 2
+      },
+      "nutrientsEstimated": true,
+      "nutrientAssumptions": "Scan current600g variant label C12/P15/F13 per100g scaled200g. Actual Svensk Schnitzel variant remains unconfirmed.",
+      "sugarEstimated": false,
+      "fiberEstimated": true,
+      "sugarFiberNote": "Per listed portion. Sugar is total sugars and already included in carbohydrate, not additional energy. Sugar uses the product label/reference source listed above. Fibre is a rough ingredient estimate where the label omits it; zero for meat/oil-heavy dishes means rounded negligible fibre."
+    },
+    {
+      "category": "meal",
+      "id": "wings",
+      "name": "Guldfageln Buffalo Wings500g",
+      "kcal": 675,
+      "assumptions": "500g bone-in bag; provisional60percent edible yield at manufacturer225kcal/100g =>675kcal. Bone/label basis unverified; working estimate, NOT measured bag energy.",
+      "sourceKeys": [
+        "wings"
+      ],
+      "confidence": "estimate",
+      "nutrients": {
+        "carbohydrates": 6,
+        "protein": 63,
+        "fatTotal": 45,
+        "sugar": 3,
+        "fiber": 0
+      },
+      "nutrientsEstimated": true,
+      "nutrientAssumptions": "Guldfageln C2/P21/F15 per100g scaled to assumed300g edible from500g bone-in. Same edible yield assumption as existing675kcal.",
+      "sugarEstimated": false,
+      "fiberEstimated": true,
+      "sugarFiberNote": "Per listed portion. Sugar is total sugars and already included in carbohydrate, not additional energy. Sugar uses the product label/reference source listed above. Fibre is a rough ingredient estimate where the label omits it; zero for meat/oil-heavy dishes means rounded negligible fibre."
+    },
+    {
+      "category": "meal",
+      "id": "polse",
+      "name": "Rod polse with bread",
+      "kcal": 979,
+      "assumptions": "185g SPChark proxy262kcal/100g +162g Pagen bread305kcal/100g; no condiments. Actual brands unconfirmed",
+      "sourceKeys": [
+        "polse",
+        "bread"
+      ],
+      "confidence": "estimate",
+      "nutrients": {
+        "carbohydrates": 93.72,
+        "protein": 36.13,
+        "fatTotal": 45.84,
+        "sugar": 14.86,
+        "fiber": 3.56
+      },
+      "nutrientsEstimated": true,
+      "nutrientAssumptions": "185g SP Chark polse C6/P12/F19 per100g plus162g Pagen bread C51/P8.6/F6.6 per100g. Proxy sausage/bread variants.",
+      "sugarEstimated": false,
+      "fiberEstimated": true,
+      "sugarFiberNote": "Per listed portion. Sugar is total sugars and already included in carbohydrate, not additional energy. Sugar uses the product label/reference source listed above. Fibre is a rough ingredient estimate where the label omits it; zero for meat/oil-heavy dishes means rounded negligible fibre."
+    },
+    {
+      "category": "sweet",
+      "id": "barebells",
+      "name": "Barebells Cookies and Cream",
+      "kcal": 194,
+      "assumptions": "One55g bar",
+      "sourceKeys": [
+        "barebells"
+      ],
+      "confidence": "label",
+      "nutrients": {
+        "carbohydrates": 17,
+        "protein": 20,
+        "fatTotal": 6.8,
+        "sugar": 0.9,
+        "fiber": 3.3
+      },
+      "nutrientsEstimated": false,
+      "nutrientAssumptions": "EU Barebells label per55g bar C17/P20/F6.8, matching existing194kcal; not US nutrition variant.",
+      "sugarEstimated": false,
+      "fiberEstimated": true,
+      "sugarFiberNote": "Per listed portion. Sugar is total sugars and already included in carbohydrate, not additional energy. Sugar uses the product label/reference source listed above. Fibre is a rough ingredient estimate where the label omits it; zero for meat/oil-heavy dishes means rounded negligible fibre."
+    },
+    {
+      "category": "sweet",
+      "id": "nicks",
+      "name": "Nicks Kexchoklad",
+      "kcal": 165,
+      "assumptions": "Default current manufacturer35g ChocolateWafer165kcal. Older40g bar version unconfirmed.",
+      "sourceKeys": [
+        "nicks"
+      ],
+      "confidence": "estimate",
+      "nutrients": {
+        "carbohydrates": 12,
+        "protein": 3.2,
+        "fatTotal": 13,
+        "fiber": 4.9,
+        "sugar": 4.2
+      },
+      "nutrientsEstimated": false,
+      "nutrientAssumptions": "Manufacturer per35g serving C12/P3.2/F13/fibre4.9; carbs include polyols, do not subtract them or recalculate energy at4kcal/g.",
+      "sugarEstimated": false,
+      "fiberEstimated": false,
+      "sugarFiberNote": "Per listed portion. Sugar is total sugars and already included in carbohydrate, not additional energy. Sugar uses the product label/reference source listed above. Fibre uses existing label/reference value or zero for milk/sugared drinks."
+    },
+    {
+      "category": "sweet",
+      "id": "tupla",
+      "name": "Tupla85g",
+      "kcal": 394,
+      "assumptions": "85g x464kcal/100g. Brand is Cloetta, not Fazer",
+      "sourceKeys": [
+        "tupla"
+      ],
+      "confidence": "label",
+      "nutrients": {
+        "carbohydrates": 54.4,
+        "protein": 5.36,
+        "fatTotal": 17,
+        "sugar": 47.6,
+        "fiber": 1
+      },
+      "nutrientsEstimated": false,
+      "nutrientAssumptions": "Tupla85g label proxy per100g C64/P6.3/F20. Recipe versions can differ.",
+      "sugarEstimated": false,
+      "fiberEstimated": true,
+      "sugarFiberNote": "Per listed portion. Sugar is total sugars and already included in carbohydrate, not additional energy. Sugar uses the product label/reference source listed above. Fibre is a rough ingredient estimate where the label omits it; zero for meat/oil-heavy dishes means rounded negligible fibre."
+    },
+    {
+      "category": "sweet",
+      "id": "kina",
+      "name": "Kina130g",
+      "kcal": 702,
+      "assumptions": "Default Fazer KinaGulSnacks540kcal/100g x130g; intended brand unconfirmed.",
+      "sourceKeys": [
+        "kina"
+      ],
+      "confidence": "estimate",
+      "nutrients": {
+        "carbohydrates": 74.1,
+        "protein": 9.75,
+        "fatTotal": 39,
+        "sugar": 63.7,
+        "fiber": 1.3
+      },
+      "nutrientsEstimated": true,
+      "nutrientAssumptions": "Fazer Kina Gul proxy per100g C57/P7.5/F30 scaled130g. Original user brand/variant unconfirmed.",
+      "sugarEstimated": false,
+      "fiberEstimated": true,
+      "sugarFiberNote": "Per listed portion. Sugar is total sugars and already included in carbohydrate, not additional energy. Sugar uses the product label/reference source listed above. Fibre is a rough ingredient estimate where the label omits it; zero for meat/oil-heavy dishes means rounded negligible fibre."
+    },
+    {
+      "category": "sweet",
+      "id": "mpeanut",
+      "name": "Marabou M Peanut135g",
+      "kcal": 693,
+      "assumptions": "135g x513kcal/100g",
+      "sourceKeys": [
+        "mpeanut"
+      ],
+      "confidence": "label",
+      "nutrients": {
+        "carbohydrates": 79.65,
+        "protein": 12.42,
+        "fatTotal": 35.1,
+        "fiber": 4.86,
+        "sugar": 79.65
+      },
+      "nutrientsEstimated": false,
+      "nutrientAssumptions": "Mondelez supplier data per100g C59/P9.2/F26/fibre3.6 scaled135g.",
+      "sugarEstimated": false,
+      "fiberEstimated": false,
+      "sugarFiberNote": "Per listed portion. Sugar is total sugars and already included in carbohydrate, not additional energy. Sugar uses the product label/reference source listed above. Fibre uses existing label/reference value or zero for milk/sugared drinks."
+    },
+    {
+      "category": "sweet",
+      "id": "candy150",
+      "name": "Losgodis150g",
+      "kcal": 570,
+      "assumptions": "Generic non-chocolate candy380kcal/100g; mix unknown. Chocolate-heavy mix needs higher default",
+      "sourceKeys": [
+        "candy"
+      ],
+      "confidence": "rough_estimate",
+      "nutrients": {
+        "carbohydrates": 132,
+        "protein": 4.5,
+        "fatTotal": 3,
+        "sugar": 115.5,
+        "fiber": 0
+      },
+      "nutrientsEstimated": true,
+      "nutrientAssumptions": "ROUGH mostly jelly/sugar mixed candy assumption per100g C88/P3/F2 scaled150g. Mix composition unknown; chocolate-heavy mixes differ substantially.",
+      "sugarEstimated": true,
+      "fiberEstimated": true,
+      "sugarFiberNote": "Per listed portion. Sugar is total sugars and already included in carbohydrate, not additional energy. Sugar estimated from generic ingredients/recipe. Fibre is a rough ingredient estimate where the label omits it; zero for meat/oil-heavy dishes means rounded negligible fibre."
+    },
+    {
+      "category": "sweet",
+      "id": "candy250",
+      "name": "Losgodis250g",
+      "kcal": 950,
+      "assumptions": "Generic non-chocolate candy380kcal/100g; same assumption",
+      "sourceKeys": [
+        "candy"
+      ],
+      "confidence": "rough_estimate",
+      "nutrients": {
+        "carbohydrates": 220,
+        "protein": 7.5,
+        "fatTotal": 5,
+        "sugar": 192.5,
+        "fiber": 0
+      },
+      "nutrientsEstimated": true,
+      "nutrientAssumptions": "Same rough mixed candy assumption as150g, scaled250g.",
+      "sugarEstimated": true,
+      "fiberEstimated": true,
+      "sugarFiberNote": "Per listed portion. Sugar is total sugars and already included in carbohydrate, not additional energy. Sugar estimated from generic ingredients/recipe. Fibre is a rough ingredient estimate where the label omits it; zero for meat/oil-heavy dishes means rounded negligible fibre."
+    },
+    {
+      "category": "sweet",
+      "id": "gifflar",
+      "name": "Pagen Gifflar300g",
+      "kcal": 1119,
+      "assumptions": "Assume Kanel373kcal/100g x300g",
+      "sourceKeys": [
+        "gifflar"
+      ],
+      "confidence": "label",
+      "nutrients": {
+        "carbohydrates": 156,
+        "protein": 21.9,
+        "fatTotal": 42,
+        "sugar": 57,
+        "fiber": 6
+      },
+      "nutrientsEstimated": false,
+      "nutrientAssumptions": "Pagen Kanel label C52/P7.3/F14 per100g scaled300g.",
+      "sugarEstimated": false,
+      "fiberEstimated": true,
+      "sugarFiberNote": "Per listed portion. Sugar is total sugars and already included in carbohydrate, not additional energy. Sugar uses the product label/reference source listed above. Fibre is a rough ingredient estimate where the label omits it; zero for meat/oil-heavy dishes means rounded negligible fibre."
+    },
+    {
+      "category": "sweet",
+      "id": "kubb",
+      "name": "Dazzley Mandelkubb250g",
+      "kcal": 1003,
+      "assumptions": "250g x401kcal/100g =>1002.5 rounded",
+      "sourceKeys": [
+        "kubb"
+      ],
+      "confidence": "label",
+      "nutrients": {
+        "carbohydrates": 162.5,
+        "protein": 16.75,
+        "fatTotal": 30,
+        "sugar": 67.5,
+        "fiber": 2.5
+      },
+      "nutrientsEstimated": false,
+      "nutrientAssumptions": "Dagab/Dazzley label C65/P6.7/F12 per100g scaled250g.",
+      "sugarEstimated": false,
+      "fiberEstimated": true,
+      "sugarFiberNote": "Per listed portion. Sugar is total sugars and already included in carbohydrate, not additional energy. Sugar uses the product label/reference source listed above. Fibre is a rough ingredient estimate where the label omits it; zero for meat/oil-heavy dishes means rounded negligible fibre."
+    },
+    {
+      "category": "sweet",
+      "id": "jacky",
+      "name": "Jacky Chokladpudding120g",
+      "kcal": 137,
+      "assumptions": "Current maker114kcal/100g x120g =>136.8; older packs115kcal/100g =>138",
+      "sourceKeys": [
+        "jacky"
+      ],
+      "confidence": "label",
+      "nutrients": {
+        "carbohydrates": 21.6,
+        "protein": 4.8,
+        "fatTotal": 3.36,
+        "sugar": 19.2,
+        "fiber": 0.6
+      },
+      "nutrientsEstimated": false,
+      "nutrientAssumptions": "Ekstroms label C18/P4/F2.8 per100g scaled120g.",
+      "sugarEstimated": false,
+      "fiberEstimated": true,
+      "sugarFiberNote": "Per listed portion. Sugar is total sugars and already included in carbohydrate, not additional energy. Sugar uses the product label/reference source listed above. Fibre is a rough ingredient estimate where the label omits it; zero for meat/oil-heavy dishes means rounded negligible fibre."
+    },
+    {
+      "category": "drink",
+      "id": "milk330",
+      "name": "Mellanmjolk33cl",
+      "kcal": 155,
+      "assumptions": "1.5percent milk47kcal/100g; approximate330ml as330g for portion estimate",
+      "sourceKeys": [
+        "milk"
+      ],
+      "confidence": "estimate",
+      "nutrients": {
+        "carbohydrates": 15.51,
+        "protein": 11.55,
+        "fatTotal": 4.95,
+        "sugar": 15.51,
+        "fiber": 0
+      },
+      "nutrientsEstimated": true,
+      "nutrientAssumptions": "Garant1.5percent per100g C4.7/P3.5/F1.5, approximating330ml as330g, consistent with calorie portion.",
+      "sugarEstimated": false,
+      "fiberEstimated": false,
+      "sugarFiberNote": "Per listed portion. Sugar is total sugars and already included in carbohydrate, not additional energy. Sugar uses the product label/reference source listed above. Fibre uses existing label/reference value or zero for milk/sugared drinks."
+    },
+    {
+      "category": "drink",
+      "id": "soda330",
+      "name": "Regular soda33cl",
+      "kcal": 139,
+      "assumptions": "Sugared cola proxy42kcal/100ml x330ml. Not diet soda",
+      "sourceKeys": [
+        "soda"
+      ],
+      "confidence": "estimate",
+      "nutrients": {
+        "carbohydrates": 34.98,
+        "protein": 0,
+        "fatTotal": 0,
+        "sugar": 34.98,
+        "fiber": 0
+      },
+      "nutrientsEstimated": true,
+      "nutrientAssumptions": "Generic regular cola C10.6/P0/F0 per100ml,330ml.",
+      "sugarEstimated": false,
+      "fiberEstimated": false,
+      "sugarFiberNote": "Per listed portion. Sugar is total sugars and already included in carbohydrate, not additional energy. Sugar uses the product label/reference source listed above. Fibre uses existing label/reference value or zero for milk/sugared drinks."
+    },
+    {
+      "category": "drink",
+      "id": "soda500",
+      "name": "Regular soda50cl",
+      "kcal": 210,
+      "assumptions": "Sugared cola proxy42kcal/100ml x500ml",
+      "sourceKeys": [
+        "soda"
+      ],
+      "confidence": "estimate",
+      "nutrients": {
+        "carbohydrates": 53,
+        "protein": 0,
+        "fatTotal": 0,
+        "sugar": 53,
+        "fiber": 0
+      },
+      "nutrientsEstimated": true,
+      "nutrientAssumptions": "Same regular cola proxy scaled500ml.",
+      "sugarEstimated": false,
+      "fiberEstimated": false,
+      "sugarFiberNote": "Per listed portion. Sugar is total sugars and already included in carbohydrate, not additional energy. Sugar uses the product label/reference source listed above. Fibre uses existing label/reference value or zero for milk/sugared drinks."
+    },
+    {
+      "category": "meal",
+      "id": "garlic-baguette",
+      "name": "Garant Vitloksbaguette",
+      "kcal": 529,
+      "assumptions": "One baguette175g, half of350g2-pack. Manufacturer302kcal/100g x175g=528.5, rounded529.",
+      "sourceKeys": [
+        "garlic-baguette"
+      ],
+      "confidence": "label",
+      "nutrients": {
+        "carbohydrates": 66.5,
+        "protein": 12.08,
+        "fatTotal": 22.75,
+        "sugar": 3.5,
+        "fiber": 3.5
+      },
+      "nutrientsEstimated": false,
+      "nutrientAssumptions": "Garant label C38/P6.9/F13 per100g scaled ONE175g baguette; not both in pack.",
+      "sugarEstimated": true,
+      "fiberEstimated": true,
+      "sugarFiberNote": "Per listed portion. Sugar is total sugars and already included in carbohydrate, not additional energy. Sugar estimated from generic ingredients/recipe. Fibre is a rough ingredient estimate where the label omits it; zero for meat/oil-heavy dishes means rounded negligible fibre."
+    },
+    {
+      "category": "sweet",
+      "id": "gb-nougat500",
+      "name": "GB Glace Nougat500ml",
+      "kcal": 620,
+      "assumptions": "Whole500ml manufacturer tub. GB Graddglass Vanilj med nougat label124kcal/100ml gives620kcal. User confirmed whole tub; no mass/volume substitution.",
+      "sourceKeys": [
+        "gb-nougat"
+      ],
+      "confidence": "label_portion",
+      "nutrients": {
+        "carbohydrates": 75,
+        "protein": 8,
+        "fatTotal": 30.5,
+        "sugar": 65,
+        "fiber": 1.5
+      },
+      "nutrientsEstimated": false,
+      "nutrientAssumptions": "GB label per100ml C15/P1.6/F6.1 scaled whole500ml tub, not500g.",
+      "sugarEstimated": false,
+      "fiberEstimated": true,
+      "sugarFiberNote": "Per listed portion. Sugar is total sugars and already included in carbohydrate, not additional energy. Sugar uses the product label/reference source listed above. Fibre is a rough ingredient estimate where the label omits it; zero for meat/oil-heavy dishes means rounded negligible fibre."
+    },
+    {
+      "category": "drink",
+      "id": "coffee-milk-sugar",
+      "name": "Coffee with milk and3sugars30cl",
+      "kcal": 90,
+      "assumptions": "300ml total:200ml black coffee (approx2kcal) +100ml green1.5percent mellanmjolk (approx47kcal) +3 standard Dansukker Snabbitsocker cubes at3.45g each and4kcal/g (41.4kcal). Total90.4 rounded90. Sugar cube size is an explicit default, not user-confirmed.",
+      "sourceKeys": [
+        "milk",
+        "sugar-cubes"
+      ],
+      "confidence": "estimate",
+      "nutrients": {
+        "carbohydrates": 15.05,
+        "protein": 3.7,
+        "fatTotal": 1.5,
+        "sugar": 15.05,
+        "fiber": 0
+      },
+      "nutrientsEstimated": true,
+      "nutrientAssumptions": "100ml1.5percent milk C4.7/P3.5/F1.5 plus10.35g sugar and200ml black coffee (protein0.2g estimate).",
+      "sugarEstimated": true,
+      "fiberEstimated": false,
+      "sugarFiberNote": "Per listed portion. Sugar is total sugars and already included in carbohydrate, not additional energy. Sugar estimated from generic ingredients/recipe. Fibre uses existing label/reference value or zero for milk/sugared drinks."
+    },
+    {
+      "id": "whey80-chocolate",
+      "category": "meal",
+      "name": "Whey-80 Chocolate",
+      "kcal": 143,
+      "assumptions": "Star Nutrition regular Chocolate (not less-sweet):386kcal,C6.5/P73/F7.3 per100g.37g powder mixed with WATER =>143kcal,C2.41/P27.01/F2.70. No milk included.",
+      "sourceKeys": [
+        "whey80-chocolate"
+      ],
+      "confidence": "label_portion",
+      "nutrients": {
+        "carbohydrates": 2.41,
+        "protein": 27.01,
+        "fatTotal": 2.7,
+        "sugar": 2.15,
+        "fiber": 0.37
+      },
+      "nutrientsEstimated": false,
+      "nutrientAssumptions": "Star Nutrition regular Chocolate (not less-sweet):386kcal,C6.5/P73/F7.3 per100g.37g powder mixed with WATER =>143kcal,C2.41/P27.01/F2.70. No milk included.",
+      "sugarEstimated": false,
+      "fiberEstimated": true,
+      "sugarFiberNote": "Per listed portion. Sugar is total sugars and already included in carbohydrate, not additional energy. Sugar uses the product label/reference source listed above. Fibre is a rough ingredient estimate where the label omits it; zero for meat/oil-heavy dishes means rounded negligible fibre."
+    },
+    {
+      "id": "cheez-cruncherz225",
+      "category": "sweet",
+      "name": "OLW Cheez Cruncherz",
+      "kcal": 1328,
+      "assumptions": "OLW225g supplier label via ICA590kcal,C44/P8.1/F43 per100g scaled WHOLE225g bag =>1328kcal. Other listings show older580kcal/C46/P8/F41 recipe; current physical pack takes precedence.",
+      "sourceKeys": [
+        "cheez-cruncherz225"
+      ],
+      "confidence": "label_portion",
+      "nutrients": {
+        "carbohydrates": 99,
+        "protein": 18.23,
+        "fatTotal": 96.75,
+        "sugar": 4.05,
+        "fiber": 2.25
+      },
+      "nutrientsEstimated": false,
+      "nutrientAssumptions": "OLW225g supplier label via ICA590kcal,C44/P8.1/F43 per100g scaled WHOLE225g bag =>1328kcal. Other listings show older580kcal/C46/P8/F41 recipe; current physical pack takes precedence.",
+      "sugarEstimated": false,
+      "fiberEstimated": true,
+      "sugarFiberNote": "Per listed portion. Sugar is total sugars and already included in carbohydrate, not additional energy. Sugar uses the product label/reference source listed above. Fibre is a rough ingredient estimate where the label omits it; zero for meat/oil-heavy dishes means rounded negligible fibre."
+    },
+    {
+      "id": "grillchips40",
+      "category": "sweet",
+      "name": "Estrella Grillchips",
+      "kcal": 207,
+      "assumptions": "Official Estrella517kcal,C46/P5.5/F33/fibre5.5 per100g scaled40g =>207kcal.",
+      "sourceKeys": [
+        "grillchips40"
+      ],
+      "confidence": "label_portion",
+      "nutrients": {
+        "carbohydrates": 18.4,
+        "protein": 2.2,
+        "fatTotal": 13.2,
+        "fiber": 2.2,
+        "sugar": 0.32
+      },
+      "nutrientsEstimated": false,
+      "nutrientAssumptions": "Official Estrella517kcal,C46/P5.5/F33/fibre5.5 per100g scaled40g =>207kcal.",
+      "sugarEstimated": false,
+      "fiberEstimated": false,
+      "sugarFiberNote": "Per listed portion. Sugar is total sugars and already included in carbohydrate, not additional energy. Sugar uses the product label/reference source listed above. Fibre uses existing label/reference value or zero for milk/sugared drinks."
+    },
+    {
+      "id": "abisko-medwurst2",
+      "category": "meal",
+      "name": "Abisko + medwurst x2",
+      "kcal": 427,
+      "confidence": "user_portion_label_proxy",
+      "sourceKeys": [
+        "abisko",
+        "parsons-medwurst"
+      ],
+      "assumptions": "One option logs TWO breads,total80g as specified by user,plus EIGHT slices of medwurst total(4 per bread). Bread300kcal/100g =>240kcal; sausage200g/35slices gives45.714g for8slices at410kcal/100g =>187.429kcal. Combined427.429 rounded427kcal. No other toppings specified. Current Polarbrod page lists45g breads; retain user-specified80g total rather than substituting current pack average.",
+      "nutrients": {
+        "carbohydrates": 47.66,
+        "protein": 13.06,
+        "fatTotal": 19.58,
+        "fiber": 3.12,
+        "sugar": 10.45
+      },
+      "nutrientsEstimated": true,
+      "sugarEstimated": true,
+      "fiberEstimated": true,
+      "nutrientAssumptions": "Abisko official per100g C55/P8.9/F3.9/sugar9.8/fibre3.9,scaled80g. Pars ons Cognacsmedwurst200g matches supplied410kcal/100g and is used as the nutrient proxy: C8/P13/F36/sugar5.7,scaled45.714g. Exact sausage variant unconfirmed. Sausage fibre rounded negligible/0 estimate; bread supplies3.12g fibre."
+    },
+    {
+      "id": "abisko-medwurst1",
+      "category": "meal",
+      "name": "Abisko + medwurst x1",
+      "kcal": 214,
+      "confidence": "user_portion_label_proxy",
+      "sourceKeys": [
+        "abisko",
+        "parsons-medwurst"
+      ],
+      "assumptions": "One option logs ONE40g Abisko tunnbrod and FOUR medwurst slices (200g/35slices =>22.857g). Bread300kcal/100g =>120kcal; sausage410kcal/100g =>93.714kcal. Combined213.714 rounded214kcal. Bread and medwurst only,no butter. Existing double portion keeps its ID,log name and values unchanged.",
+      "nutrients": {
+        "carbohydrates": 23.83,
+        "protein": 6.53,
+        "fatTotal": 9.79,
+        "fiber": 1.56,
+        "sugar": 5.22
+      },
+      "nutrientsEstimated": true,
+      "sugarEstimated": true,
+      "fiberEstimated": true,
+      "nutrientAssumptions": "Same bread label and410kcal Pars ons Cognacsmedwurst nutrient proxy as the double portion. Each value recalculated from ingredient weights before rounding,not halved from rounded double values. Exact sausage variant unconfirmed; sausage fibre treated as negligible."
+    }
+  ],
+  "nutrition": {
+    "units": "grams per listed portion, rounded to 0.01g; label carbohydrate values retained (not net-carb conversions)",
+    "scope": "New records only. Existing records and old pending save fingerprints are not changed.",
+    "estimates": "Generic dishes, fruit sizes, candy mix and unconfirmed product variants are estimates. Unknown fibre is omitted, never replaced with zero. Calories retain the existing approved defaults; macros need not reproduce kcal exactly because of fibre/polyols, rounding and recipe uncertainty.",
+    "records": "Sum each nutrient across selected foods, then write one NutritionRecord. Capture the nutrient snapshot before sending so read-only retry checks remain stable.",
+    "sugar": "Total sugars, including lactose and fruit sugars, not added/free sugar; subset of carbohydrate. Never added again to calories or carbs.",
+    "fiber": "All portions have dietary-fibre defaults. Flags sugarEstimated/fiberEstimated mark ingredient estimates when exact labels are unavailable. These are estimates for logging, not measured intake."
+  },
+  "updated": "2026-12-02"
+}
