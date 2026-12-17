@@ -2,13 +2,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
+import {scaleOptions} from '../lib/screen-layout.js';
 import {newMealId} from '../lib/meal-format.js';
 import {FOODS} from '../lib/food-catalog.js';
 import {applyCatalog,validateCatalog,cleanDraft} from '../lib/catalog-sync.js';
 import {normalizeSelection,summarize} from '../lib/basket.js';
 import {dayKey,todayEnergy,calorieCard} from '../lib/daily-energy.js';
 
-function setup(previous,params){
+function setup(previous,params,width=480){
  const source=fs.readFileSync(new URL('../page/index.js',import.meta.url),'utf8').replace(/^import .*;\r?\n/gm,'');
  const storage=new Map(previous?[['entry',previous]]:[]);let page,gesture;const widgets=[],launches=[];
  vm.runInNewContext(source,{
@@ -18,7 +19,7 @@ function setup(previous,params){
   onGesture:({callback})=>{assert.equal(gesture,undefined,'must unregister before registering again');gesture=callback;},offGesture:()=>{gesture=undefined;},GESTURE_RIGHT:1,
   widget:{TEXT:'text',BUTTON:'button',CANVAS:'canvas',IMG:'image',FILL_RECT:'background',SCROLL_LIST:'list'},align:{CENTER_H:1,CENTER_V:1},
   LocalStorage:class{getItem(k){return storage.get(k);}setItem(k,v){storage.set(k,JSON.parse(JSON.stringify(v)));}},
-  createWidget(type,options){const item={type,options:{...options},setEnable(value){this.enabled=value;},setPaint(){},drawLine(){},drawPoly(){}};widgets.push(item);return item;},deleteWidget:item=>item.deleted=true
+  createWidget(type,options){options=scaleOptions(options,n=>Math.ceil(n*width/480));const item={type,options:{...options},setEnable(value){this.enabled=value;},setPaint(){},drawLine(){},drawPoly(){}};widgets.push(item);return item;},deleteWidget:item=>item.deleted=true
  });if(params)page.onInit(params);page.build();
  return{page,storage,widgets,launches,swipe:event=>gesture?gesture(event):false,pick(index,id){
   page.fieldButtons[index].options.click_func();assert.equal(page.entry.view,'picker');
@@ -201,4 +202,22 @@ test('back swipe consumes the OS exit during a save and preserves a pending oper
  page.request=async()=>({status:'pending'});await page.save();const original=JSON.stringify(page.entry.operation);
  assert.equal(swipe(1),true);assert.equal(page.entry.view,'home');assert.equal(page.entry.pending,true);
  assert.equal(JSON.stringify(page.entry.operation),original);page.start('meal');assert.equal(page.entry.view,'meal');
+});
+
+
+test('home, meal controls and nested picker templates scale to every round resolution',()=>{
+ for(const width of [480,466,454,416,360]){
+  const {page,widgets}=setup(undefined,undefined,width);
+  const live=()=>widgets.filter(w=>!w.deleted);
+  const bounds=()=>{for(const {options:o} of live())if(o.w!==undefined){
+   assert.ok(o.x>=0&&o.x+o.w<=width+1,'horizontal app bounds at '+width);
+   assert.ok(o.y>=0&&o.y+o.h<=width+1,'vertical app bounds at '+width);
+  }};
+  bounds();page.homeButtons[0].options.click_func();bounds();
+  page.fieldButtons[0].options.click_func();bounds();
+  assert.equal(page.list.options.item_config[0].item_height,Math.ceil(74*width/480));
+  assert.equal(page.list.options.item_config[0].text_view[0].text_size,Math.ceil(23*width/480));
+  const first=FOODS.find(f=>f.category==='meal');
+  assert.equal(page.list.options.data_array[1].energy,(first.estimated?'~':'')+first.kcal);
+ }
 });

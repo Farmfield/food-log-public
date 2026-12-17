@@ -18,30 +18,36 @@ test('36-pixel log icon slots use complete native-size images on both watch targ
   }
 });
 
-test('quick card is registered, fits its native size and opens the food page',()=>{
-  const config=JSON.parse(fs.readFileSync(new URL('../app.json',import.meta.url),'utf8'));
-  assert.equal(config.targets['active-max'].module['app-widget'].widgets[0].path,'app-widget/index');
-  const source=fs.readFileSync(new URL('../app-widget/index.js',import.meta.url),'utf8').replace(/^import .*;\r?\n/gm,'');
-  let card,opened,height,attempts=0;const widgets=[];
-  vm.runInNewContext(source,{AppWidget:o=>card=o,widget:{TEXT:'text',BUTTON:'button',CANVAS:'icon',IMG:'image'},event:{CLICK_UP:1},getTextLayout:()=>({width:150}),align:{CENTER_H:1,CENTER_V:1},
-    getAppWidgetSize:()=>({w:392,h:128,margin:44,radius:24}),setAppWidgetSize:({h})=>height=h,push:o=>{attempts++;opened=o;},
-    createWidget:(type,options)=>{const item={type,options,setPaint(){},drawLine(){},drawPoly(){},addEventListener(){}};widgets.push(item);return item;}});
-  card.build();assert.equal(height,128);assert.equal(widgets.length,4);
-  for(const {options:o} of widgets){assert.ok(o.x>=44&&o.x+o.w<=436);assert.ok(o.y>=0&&o.y+o.h<=128);}
-  const icon=widgets.find(w=>w.type==='icon').options,label=widgets.find(w=>w.type==='text').options;
-  assert.ok(Math.abs((icon.x+label.x+label.w)/2-240)<=1);assert.equal(label.color,0xf4f5f7);
-  assert.equal(label.text_size,36);assert.equal(label.font,'fonts/card-bold.ttf');
-  const overlay=widgets.at(-1);assert.equal(overlay.type,'button');assert.equal(overlay.options.normal_src,'card-hit.png');
-  assert.equal(widgets[0].options.y,0);assert.equal(widgets[0].options.h,height);
-  assert.equal(overlay.options.y,0);assert.equal(overlay.options.h,height);
-  assert.equal(icon.x,128);assert.equal(label.x,178);
-  for(const [px,py]of [[icon.x+18,icon.y+18],[label.x+label.w/2,label.y+26],[46,64]]){
-    const top=widgets.filter(({options:o})=>px>=o.x&&px<o.x+o.w&&py>=o.y&&py<o.y+o.h).at(-1);
-    assert.equal(top,overlay);top.options.click_func();assert.equal(opened.url,'page/index');assert.equal(opened.params.openHome,true);
+import {quickCardPreview} from './quick-card-preview.js';
+
+test('summary quick card fits every round screen, shows cached totals and remains fully tappable',()=>{
+ for(const width of [480,466,454,416,360])for(const fraction of [392/480,0.7]){
+  const data={date:dayKey(),intakeKcal:900,goalKcal:2200,macros:{carbs:80,protein:52,fat:null}};
+  const {card,widgets,opens,height}=quickCardPreview(data,width,Math.round(width*fraction));
+  assert.equal(height,Math.ceil(width/2));
+  const overlay=widgets.at(-1),labels=()=>widgets.filter(w=>w.type==='text').map(w=>w.text);
+  assert.equal(overlay.type,'button');
+  for(const label of ['900','1300','326','Carbs 80g','Protein 52g','Fat --g'])assert.ok(labels().includes(label),label);
+  for(const o of widgets){
+   assert.ok(o.x>=overlay.x&&o.x+o.w<=overlay.x+overlay.w+1,'horizontal card bounds at '+width);
+   assert.ok(o.y>=0&&o.y+o.h<=height,'vertical card bounds at '+width);
   }
-  assert.equal(attempts,3,'repeated taps can retry without a focus/scroll lifecycle callback');
+  for(let i=0;i<3;i++)overlay.click_func();
+  assert.equal(opens.length,3);assert.ok(opens.every(o=>o.url==='page/index'&&o.params.openHome));
+  data.intakeKcal=1100;card.onResume();assert.ok(labels().includes('1100'));assert.ok(!labels().includes('900'));
+  data.date='2000-01-01';card.onResume();assert.ok(!labels().includes('1100'));assert.ok(!labels().includes('Protein 52g'));
+ }
 });
 
+test('every device registers a quick card, while full widgets are limited to capable models',()=>{
+ const config=JSON.parse(fs.readFileSync(new URL('../app.json',import.meta.url),'utf8'));
+ const matrix=JSON.parse(fs.readFileSync(new URL('../device-support.json',import.meta.url),'utf8'));
+ for(const model of matrix.models)for(const source of model.sources){
+  const target=Object.values(config.targets).find(t=>t.platforms.some(p=>p.deviceSource===source));
+  assert.ok(target,model.name);assert.equal(target.module['app-widget'].widgets[0].path,'app-widget/index');
+  assert.equal(!!target.module['secondary-widget'],model.secondaryWidget);
+ }
+});
 
 import {widgetPreview} from './widget-preview.js';
 import {dayKey} from '../lib/daily-energy.js';

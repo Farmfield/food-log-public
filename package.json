@@ -1,18 +1,21 @@
 {
   "name": "amazfit-food-log-public",
-  "version": "0.8.15",
+  "version": "0.8.16",
   "private": true,
   "type": "module",
-  "description": "Meal, snack and drink logger for Amazfit Balance 2 and Active Max, writing through Health Bridge",
+  "description": "Food logging for round Amazfit watches, with Health Bridge Public",
   "scripts": {
-    "build": "node scripts/zeus.cjs build -t \"Amazfit Balance 2\" --js2bin=false && npm run verify",
-    "preview": "node scripts/zeus.cjs preview -t \"Amazfit Balance 2\" --js2bin=false",
+    "build": "node scripts/zeus.cjs build --js2bin=false && node scripts/package-notices.cjs && npm run verify",
+    "preview": "node scripts/zeus.cjs preview --js2bin=false",
     "test": "node --test tests/*.test.js",
-    "verify": "node scripts/verify-package.cjs"
+    "verify": "node scripts/verify-package.cjs",
+    "prebuild": "node scripts/prepare-targets.cjs",
+    "prepreview": "node scripts/prepare-targets.cjs"
   },
   "devDependencies": {
     "@zeppos/zeus-cli": "^1.10.2",
     "qrcode-terminal": "^0.12.0",
     "sharp": "^0.35.5"
-  }
+  },
+  "license": "MIT"
 }

@@ -12,6 +12,10 @@ for (const reader of new Set([fs, require('graceful-fs')])) {
     return Buffer.isBuffer(data) ? Buffer.from(expanded) : expanded;
   };
 }
-if (process.argv[2] === 'preview') require('./preview-qr.cjs');
+if (process.argv[2] === 'preview') {
+  if (!process.argv.some(arg => arg === '-t' || arg === '--target' || arg.startsWith('--target=')))
+    process.argv.push('--target', 'Amazfit Balance 2');
+  require('./preview-qr.cjs');
+}
 const cliRoot = path.dirname(require.resolve('@zeppos/zeus-cli/package.json'));
 require(path.join(cliRoot, 'bin/main.js'));

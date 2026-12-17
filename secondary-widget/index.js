@@ -1,4 +1,5 @@
-import {createWidget,deleteWidget,widget,align} from '@zos/ui';
+import {deleteWidget,widget,align} from '@zos/ui';
+import {createWidget} from '../lib/display';
 import {LocalStorage} from '@zos/storage';
 import {Calorie} from '@zos/sensor';
 import {push} from '@zos/router';

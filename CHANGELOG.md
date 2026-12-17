@@ -1,0 +1,20 @@
+# Changelog
+
+## 0.8.16 (code 40) — 2026-12-17
+
+- One multi-device release for 22 round-watch model families and 72 device IDs.
+- Adapted app controls, nested food pickers, history views, and artwork for
+  480, 466, 454, 416, and 360 pixel round screens.
+- Replaced the launcher-only quick card with a cached daily nutrition summary.
+  The entire card remains tappable and refreshes on resume.
+- Kept the full-screen widget on models declared to support it; all targets
+  include the shortcut card.
+- Added release checks for complete device coverage, widget registration,
+  and actual packaged artwork dimensions.
+- Additional watches are build targets awaiting physical-watch validation.
+
+## 0.8.15 (code 39) — 2026-12-17
+
+- Initial MIT-licensed public source release and Balance 2 developer package.
+- Established maintainer-controlled development with external contributions
+  disabled on GitHub.

@@ -4,14 +4,14 @@ Open-source watch app maintained by Farmfield. You can clone, build, modify,
 and fork it under the [MIT license](LICENSE). External contributions are not
 accepted; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Zepp OS watch app for Amazfit Balance 2 and Active Max. App ID **20016**.
+Zepp OS food logger for round Amazfit watches. App ID **20016**.
 
 Meal, sweet and drink pickers with a combined calorie total. Saved meals are
 sent over the phone-local Health Bridge relay and written to Health Connect.
 Tap the calorie panel to view today’s totals and meal cards directly in Food Log. Health Overview is optional.
 
-- Version: **0.8.15** (version code 39)
-- Target: 480 × 480, Balance 2 and Active Max
+- Version: **0.8.16** (version code 40)
+- Targets: **22 model families**, 72 device IDs, five round-screen resolutions
 - Companion: **Health Bridge Public** Android app (required for phone-side saving;
   distributed separately)
 
@@ -23,8 +23,25 @@ GitHub also provides source archives for each release. This repository contains
 the Zepp OS watch app, phone-side Zepp service, and Zepp settings page; the
 Health Bridge Android companion is a separate project.
 
-The initial release package targets **Balance 2**. Active Max source and assets
-are included, but a separate Active Max release package is not provided.
+The release is one multi-device `.zab` containing the appropriate device builds.
+See [watch compatibility](COMPATIBILITY.md) for the complete model list and
+testing status. New targets have automated layout and package checks; they
+have not been tested on every physical watch.
+
+## Quick card and widget
+
+The shortcut/quick card shows today's cached calories, remaining allowance,
+exercise, and macros. Tap anywhere on the card to open Food Log. Add it through
+your watch's Shortcut Cards settings. On models that support third-party
+full-screen widgets, Food Log also provides its larger summary widget.
+
+Both surfaces use the app's same-day cache and refresh when shown again. Open
+Food Log to sync with Health Bridge; neither surface runs background phone
+polling. Exercise calories use the watch sensor. Missing values show `--`.
+
+![Rendered quick-card previews at all five resolutions](docs/quick-card-preview.png)
+
+These are rendered layout previews, not photographs or simulator screenshots.
 
 The download is a developer package, not a Zepp App Store listing. Installing
 through a Zepp developer preview requires a freshly generated preview QR.
@@ -44,8 +61,18 @@ npm run preview
 `npm run preview` uploads through Zeus and writes `install-qr.png` and
 `preview-url.txt`. Scan the QR with Zepp Developer Mode.
 Build output is written to `dist/`; `npm run build` also verifies the package.
+It builds every configured target. Artwork for additional resolutions is
+generated at each screen's native size from the original assets before
+building. Each target's `designWidth` matches its physical width; shared UI
+coordinates scale from the original 480-pixel design using the device width.
 Zeus requires a Zepp developer account and its device catalogue. If prompted,
 sign in with `npx zeus login` before generating a preview.
+
+The default preview is Balance 2. To select a different model, for example:
+
+```powershell
+npm run preview -- --target "Amazfit Active 3 Premium"
+```
 
 For Balance 2 firmware that rejects a hosted preview with HTTP 400 / resources
 do not exist, generate a local Wi-Fi preview instead (replace the address with
@@ -71,6 +98,8 @@ The relay uses phone loopback port 52841. Only one Health Bridge edition can lis
 
 - `FOOD-LIST.txt` — catalogue reference.
 - `food-catalog.sources.json` — nutrient and portion source assumptions.
+- `device-support.json` — explicit model IDs, screen sizes, and widget capabilities.
+- `COMPATIBILITY.md` — supported build targets and verification limits.
 
 The watch app never writes health records directly. Health Bridge owns the
 authenticated loopback endpoint and the Health Connect write.
@@ -80,7 +109,9 @@ authenticated loopback endpoint and the Health Connect write.
 Project code and original assets are licensed under MIT. Bundled Noto Sans
 fonts retain their [SIL Open Font License](LICENSE-NotoSans.txt). Roboto font
 licenses are included alongside the fonts under `assets/`. Dependencies retain
-their respective licenses.
+their respective licenses. Vendored ZML code retains Apache 2.0; see
+[third-party notices](THIRD_PARTY_NOTICES.md). License texts are also included
+in the release build archive.
 
 This is a maintainer-controlled project. Issues, pull requests, Discussions,
 and the wiki are disabled. Cloning and independent forks remain welcome under

@@ -1,4 +1,5 @@
-import {createWidget, deleteWidget, widget, align} from '@zos/ui';
+import {deleteWidget, widget, align} from '@zos/ui';
+import {createWidget} from '../lib/display';
 import {LocalStorage} from '@zos/storage';
 import {onGesture, offGesture, GESTURE_RIGHT} from '@zos/interaction';
 import {BasePage} from '../lib/zml-page';

@@ -5,8 +5,8 @@
     "appName": "Food Log Public",
     "appType": "app",
     "version": {
-      "name": "0.8.15",
-      "code": 39
+      "name": "0.8.16",
+      "code": 40
     },
     "icon": "icon.png",
     "vender": "Farmfield",
@@ -22,66 +22,10 @@
   "permissions": [
     "device:os.ble",
     "device:os.local_storage",
-    "data:user.hd.calorie"
+    "data:user.hd.calorie",
+    "data:os.device.info"
   ],
   "targets": {
-    "active-max": {
-      "designWidth": 480,
-      "module": {
-        "page": {
-          "pages": [
-            "page/index",
-            "page/food"
-          ]
-        },
-        "app-side": {
-          "path": "app-side/index"
-        },
-        "app-widget": {
-          "widgets": [
-            {
-              "path": "app-widget/index",
-              "icon": "icon.png",
-              "name": "Food Log",
-              "runtime": {
-                "type": "js"
-              }
-            }
-          ]
-        },
-        "secondary-widget": {
-          "widgets": [
-            {
-              "path": "secondary-widget/index",
-              "icon": "icon.png",
-              "name": "Food Log",
-              "runtime": {
-                "type": "js"
-              },
-              "i18n": {
-                "en-US": {
-                  "name": "Food Log"
-                }
-              },
-              "preview": "food-preview.png"
-            }
-          ]
-        },
-        "setting": {
-          "path": "setting/index"
-        }
-      },
-      "platforms": [
-        {
-          "name": "Active Max",
-          "deviceSource": 10813697
-        },
-        {
-          "name": "Active Max",
-          "deviceSource": 10813699
-        }
-      ]
-    },
     "balance-2": {
       "designWidth": 480,
       "module": {
@@ -130,6 +74,18 @@
       },
       "platforms": [
         {
+          "name": "Balance",
+          "deviceSource": 8519936
+        },
+        {
+          "name": "Balance",
+          "deviceSource": 8519937
+        },
+        {
+          "name": "Balance",
+          "deviceSource": 8519939
+        },
+        {
           "name": "Balance 2",
           "deviceSource": 9568512
         },
@@ -152,6 +108,462 @@
         {
           "name": "Balance 2",
           "deviceSource": 9572611
+        }
+      ]
+    },
+    "active-max": {
+      "designWidth": 480,
+      "module": {
+        "page": {
+          "pages": [
+            "page/index",
+            "page/food"
+          ]
+        },
+        "app-side": {
+          "path": "app-side/index"
+        },
+        "app-widget": {
+          "widgets": [
+            {
+              "path": "app-widget/index",
+              "icon": "icon.png",
+              "name": "Food Log",
+              "runtime": {
+                "type": "js"
+              }
+            }
+          ]
+        },
+        "setting": {
+          "path": "setting/index"
+        }
+      },
+      "platforms": [
+        {
+          "name": "Balance 2 XT",
+          "deviceSource": 10486016
+        },
+        {
+          "name": "Balance 2 XT",
+          "deviceSource": 10486017
+        },
+        {
+          "name": "Balance 2 XT",
+          "deviceSource": 10486019
+        },
+        {
+          "name": "Balance 3",
+          "deviceSource": 11141376
+        },
+        {
+          "name": "Balance 3",
+          "deviceSource": 11141377
+        },
+        {
+          "name": "Balance 3",
+          "deviceSource": 11141379
+        },
+        {
+          "name": "Balance 3 Ti",
+          "deviceSource": 11145472
+        },
+        {
+          "name": "Balance 3 Ti",
+          "deviceSource": 11145473
+        },
+        {
+          "name": "Balance 3 Ti",
+          "deviceSource": 11145475
+        },
+        {
+          "name": "Balance Ultra",
+          "deviceSource": 11075840
+        },
+        {
+          "name": "Balance Ultra",
+          "deviceSource": 11075841
+        },
+        {
+          "name": "Balance Ultra",
+          "deviceSource": 11092224
+        },
+        {
+          "name": "Balance Ultra",
+          "deviceSource": 11092225
+        },
+        {
+          "name": "Active Max",
+          "deviceSource": 10813697
+        },
+        {
+          "name": "Active Max",
+          "deviceSource": 10813699
+        },
+        {
+          "name": "Cheetah Pro",
+          "deviceSource": 8126720
+        },
+        {
+          "name": "Cheetah Pro",
+          "deviceSource": 8126721
+        },
+        {
+          "name": "Cheetah Pro",
+          "deviceSource": 8126727
+        },
+        {
+          "name": "Cheetah 2 Ultra",
+          "deviceSource": 9961728
+        },
+        {
+          "name": "Cheetah 2 Ultra",
+          "deviceSource": 9961729
+        },
+        {
+          "name": "Cheetah 2 Ultra",
+          "deviceSource": 9978112
+        },
+        {
+          "name": "Cheetah 2 Ultra",
+          "deviceSource": 9978113
+        },
+        {
+          "name": "T-Rex 3",
+          "deviceSource": 8716544
+        },
+        {
+          "name": "T-Rex 3",
+          "deviceSource": 8716545
+        },
+        {
+          "name": "T-Rex 3",
+          "deviceSource": 8716547
+        },
+        {
+          "name": "T-Rex 3 Pro 48mm",
+          "deviceSource": 10551552
+        },
+        {
+          "name": "T-Rex 3 Pro 48mm",
+          "deviceSource": 10551553
+        },
+        {
+          "name": "T-Rex 3 Pro 48mm",
+          "deviceSource": 10551555
+        },
+        {
+          "name": "T-Rex Ultra 2",
+          "deviceSource": 10879232
+        },
+        {
+          "name": "T-Rex Ultra 2",
+          "deviceSource": 10879233
+        },
+        {
+          "name": "T-Rex Ultra 2",
+          "deviceSource": 10879235
+        }
+      ]
+    },
+    "round-466-widget": {
+      "designWidth": 466,
+      "module": {
+        "page": {
+          "pages": [
+            "page/index",
+            "page/food"
+          ]
+        },
+        "app-side": {
+          "path": "app-side/index"
+        },
+        "app-widget": {
+          "widgets": [
+            {
+              "path": "app-widget/index",
+              "icon": "icon.png",
+              "name": "Food Log",
+              "runtime": {
+                "type": "js"
+              }
+            }
+          ]
+        },
+        "secondary-widget": {
+          "widgets": [
+            {
+              "path": "secondary-widget/index",
+              "icon": "icon.png",
+              "name": "Food Log",
+              "runtime": {
+                "type": "js"
+              },
+              "i18n": {
+                "en-US": {
+                  "name": "Food Log"
+                }
+              },
+              "preview": "food-preview.png"
+            }
+          ]
+        },
+        "setting": {
+          "path": "setting/index"
+        }
+      },
+      "platforms": [
+        {
+          "name": "Active 2 Round",
+          "deviceSource": 8913152
+        },
+        {
+          "name": "Active 2 Round",
+          "deviceSource": 8913153
+        },
+        {
+          "name": "Active 2 Round",
+          "deviceSource": 8913155
+        },
+        {
+          "name": "Active 2 Round",
+          "deviceSource": 8913159
+        },
+        {
+          "name": "Active 2 Round",
+          "deviceSource": 10092800
+        },
+        {
+          "name": "Active 2 Round",
+          "deviceSource": 10092801
+        },
+        {
+          "name": "Active 2 Round",
+          "deviceSource": 10092803
+        },
+        {
+          "name": "Active 2 Round",
+          "deviceSource": 10092807
+        },
+        {
+          "name": "Active 2 Round",
+          "deviceSource": 10617091
+        },
+        {
+          "name": "GTR 4",
+          "deviceSource": 7930112
+        },
+        {
+          "name": "GTR 4",
+          "deviceSource": 7930113
+        },
+        {
+          "name": "GTR 4",
+          "deviceSource": 7864577
+        }
+      ]
+    },
+    "round-466": {
+      "designWidth": 466,
+      "module": {
+        "page": {
+          "pages": [
+            "page/index",
+            "page/food"
+          ]
+        },
+        "app-side": {
+          "path": "app-side/index"
+        },
+        "app-widget": {
+          "widgets": [
+            {
+              "path": "app-widget/index",
+              "icon": "icon.png",
+              "name": "Food Log",
+              "runtime": {
+                "type": "js"
+              }
+            }
+          ]
+        },
+        "setting": {
+          "path": "setting/index"
+        }
+      },
+      "platforms": [
+        {
+          "name": "Active 3 Premium",
+          "deviceSource": 10944768
+        },
+        {
+          "name": "Active 3 Premium",
+          "deviceSource": 10944769
+        },
+        {
+          "name": "Active 3 Premium",
+          "deviceSource": 10944771
+        },
+        {
+          "name": "Active 3 Premium",
+          "deviceSource": 10948867
+        },
+        {
+          "name": "Cheetah 2 Pro",
+          "deviceSource": 11010304
+        },
+        {
+          "name": "Cheetah 2 Pro",
+          "deviceSource": 11010305
+        },
+        {
+          "name": "Cheetah 2 Pro",
+          "deviceSource": 11010307
+        },
+        {
+          "name": "T-Rex 3 Pro 44mm",
+          "deviceSource": 10682624
+        },
+        {
+          "name": "T-Rex 3 Pro 44mm",
+          "deviceSource": 10682625
+        },
+        {
+          "name": "T-Rex 3 Pro 44mm",
+          "deviceSource": 10682627
+        },
+        {
+          "name": "T-Rex Dual Solar",
+          "deviceSource": 11403520
+        },
+        {
+          "name": "T-Rex Dual Solar",
+          "deviceSource": 11403521
+        }
+      ]
+    },
+    "round-454": {
+      "designWidth": 454,
+      "module": {
+        "page": {
+          "pages": [
+            "page/index",
+            "page/food"
+          ]
+        },
+        "app-side": {
+          "path": "app-side/index"
+        },
+        "app-widget": {
+          "widgets": [
+            {
+              "path": "app-widget/index",
+              "icon": "icon.png",
+              "name": "Food Log",
+              "runtime": {
+                "type": "js"
+              }
+            }
+          ]
+        },
+        "setting": {
+          "path": "setting/index"
+        }
+      },
+      "platforms": [
+        {
+          "name": "Cheetah Round",
+          "deviceSource": 8192256
+        },
+        {
+          "name": "Cheetah Round",
+          "deviceSource": 8192257
+        },
+        {
+          "name": "T-Rex Ultra",
+          "deviceSource": 6553856
+        },
+        {
+          "name": "T-Rex Ultra",
+          "deviceSource": 6553857
+        }
+      ]
+    },
+    "round-416": {
+      "designWidth": 416,
+      "module": {
+        "page": {
+          "pages": [
+            "page/index",
+            "page/food"
+          ]
+        },
+        "app-side": {
+          "path": "app-side/index"
+        },
+        "app-widget": {
+          "widgets": [
+            {
+              "path": "app-widget/index",
+              "icon": "icon.png",
+              "name": "Food Log",
+              "runtime": {
+                "type": "js"
+              }
+            }
+          ]
+        },
+        "setting": {
+          "path": "setting/index"
+        }
+      },
+      "platforms": [
+        {
+          "name": "Falcon",
+          "deviceSource": 414
+        },
+        {
+          "name": "Falcon",
+          "deviceSource": 415
+        }
+      ]
+    },
+    "round-360": {
+      "designWidth": 360,
+      "module": {
+        "page": {
+          "pages": [
+            "page/index",
+            "page/food"
+          ]
+        },
+        "app-side": {
+          "path": "app-side/index"
+        },
+        "app-widget": {
+          "widgets": [
+            {
+              "path": "app-widget/index",
+              "icon": "icon.png",
+              "name": "Food Log",
+              "runtime": {
+                "type": "js"
+              }
+            }
+          ]
+        },
+        "setting": {
+          "path": "setting/index"
+        }
+      },
+      "platforms": [
+        {
+          "name": "Active Edge",
+          "deviceSource": 8388864
+        },
+        {
+          "name": "Active Edge",
+          "deviceSource": 8388865
         }
       ]
     }

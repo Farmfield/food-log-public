@@ -1,5 +1,7 @@
 node_modules/
 dist/
+release/
+assets/round-*/
 .zeus/
 
 # Generated preview upload artefacts
@@ -7,6 +9,7 @@ install-*qr*.png
 install-qr.png
 preview-url*.txt
 preview-payload.json
+.zeus-preview.pid
 
 # Private pairing configuration (copy helper-config.example.js)
 app-side/helper-config.js

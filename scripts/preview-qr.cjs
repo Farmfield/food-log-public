@@ -2,7 +2,7 @@
 const terminal = require('qrcode-terminal');
 const original = terminal.generate;
 terminal.generate = function(input, opts, callback) {
-  require('child_process').execFileSync(process.execPath,[require('path').join(__dirname,'verify-package.cjs')],{cwd:require('path').resolve(__dirname,'..'),stdio:'inherit'});
+  require('child_process').execFileSync(process.execPath,[require('path').join(__dirname,'verify-package.cjs'),'--preview'],{cwd:require('path').resolve(__dirname,'..'),stdio:'inherit'});
   require('fs').writeFileSync(require('path').resolve('preview-url.txt'),input);
   const QRCode = require('qrcode-terminal/vendor/QRCode');
   const code = new QRCode(-1, require('qrcode-terminal/vendor/QRCode/QRErrorCorrectLevel').L);

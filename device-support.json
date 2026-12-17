@@ -1,0 +1,29 @@
+{
+  "checked": "2026-12-17",
+  "reference": "https://docs.zepp.com/docs/reference/related-resources/device-list/",
+  "note": "Published IDs plus matching round-device variants in the installed Zeus catalogue. Package verification is not hardware testing.",
+  "models": [
+    {"name":"Balance","width":480,"secondaryWidget":true,"sources":[8519936,8519937,8519939]},
+    {"name":"Balance 2","width":480,"secondaryWidget":true,"sources":[9568512,9568513,9568515,9572608,9572609,9572611]},
+    {"name":"Balance 2 XT","width":480,"secondaryWidget":false,"sources":[10486016,10486017,10486019]},
+    {"name":"Balance 3","width":480,"secondaryWidget":false,"sources":[11141376,11141377,11141379]},
+    {"name":"Balance 3 Ti","width":480,"secondaryWidget":false,"sources":[11145472,11145473,11145475]},
+    {"name":"Balance Ultra","width":480,"secondaryWidget":false,"sources":[11075840,11075841,11092224,11092225]},
+    {"name":"Active Max","width":480,"secondaryWidget":false,"sources":[10813697,10813699]},
+    {"name":"Active 2 Round","width":466,"secondaryWidget":true,"sources":[8913152,8913153,8913155,8913159,10092800,10092801,10092803,10092807,10617091]},
+    {"name":"Active 3 Premium","width":466,"secondaryWidget":false,"sources":[10944768,10944769,10944771,10948867]},
+    {"name":"Cheetah Pro","width":480,"secondaryWidget":false,"sources":[8126720,8126721,8126727]},
+    {"name":"Cheetah Round","width":454,"secondaryWidget":false,"sources":[8192256,8192257]},
+    {"name":"Cheetah 2 Pro","width":466,"secondaryWidget":false,"sources":[11010304,11010305,11010307]},
+    {"name":"Cheetah 2 Ultra","width":480,"secondaryWidget":false,"sources":[9961728,9961729,9978112,9978113]},
+    {"name":"T-Rex 3","width":480,"secondaryWidget":false,"sources":[8716544,8716545,8716547]},
+    {"name":"T-Rex 3 Pro 44mm","width":466,"secondaryWidget":false,"sources":[10682624,10682625,10682627]},
+    {"name":"T-Rex 3 Pro 48mm","width":480,"secondaryWidget":false,"sources":[10551552,10551553,10551555]},
+    {"name":"T-Rex Ultra","width":454,"secondaryWidget":false,"sources":[6553856,6553857]},
+    {"name":"T-Rex Ultra 2","width":480,"secondaryWidget":false,"sources":[10879232,10879233,10879235]},
+    {"name":"T-Rex Dual Solar","width":466,"secondaryWidget":false,"sources":[11403520,11403521]},
+    {"name":"GTR 4","width":466,"secondaryWidget":true,"sources":[7930112,7930113,7864577]},
+    {"name":"Falcon","width":416,"secondaryWidget":false,"sources":[414,415]},
+    {"name":"Active Edge","width":360,"secondaryWidget":false,"sources":[8388864,8388865]}
+  ]
+}
