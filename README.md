@@ -43,9 +43,17 @@ polling. Exercise calories use the watch sensor. Missing values show `--`.
 
 These are rendered layout previews, not photographs or simulator screenshots.
 
-The download is a developer package, not a Zepp App Store listing. Installing
-through a Zepp developer preview requires a freshly generated preview QR.
-Release files do not contain a permanent installation QR or a pairing token.
+### Balance 2 installation test
+
+[Food Log 0.8.17 on GitHub](https://github.com/Farmfield/food-log-public/releases/tag/v0.8.17)
+includes an experimental `install-qr.png` for the Zepp Developer Mode scanner.
+It points to the versioned Balance 2 ZIP with both the watch app and Zepp phone
+service. The download and checksum have been verified. Installation through
+GitHub redirects still needs confirmation in Zepp. This QR stays on 0.8.17
+and does not use a temporary Zeus preview token.
+
+The package contains no pairing token. See [Health Bridge](https://github.com/Farmfield/Health-Bridge-Public)
+for the Android companion.
 
 ## Build
 
@@ -82,7 +90,7 @@ your PC's LAN IPv4 and connect the phone to the same network):
 npm run preview -- --local --host <PC-LAN-IPv4>
 ```
 
-Every preview upload invalidates the previous QR token. Use only the newest
+Every Zeus cloud preview upload invalidates the previous QR token. Use only the newest
 `install-qr.png`. All six classic and latest-firmware Balance 2 device sources
 are declared in the manifest.
 
